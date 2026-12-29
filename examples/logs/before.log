@@ -1,0 +1,776 @@
+start: version 0.8.0 (made-up example), driver 25.1-7, translator 2ad5..27, changed: none
+vk: 120 presents, 50.0 fps; a frame: 2987 draws (7 skipped), 134 dispatches
+vk: a frame's replay time (ms): submit 19.98, draw 12.39, commands 3.40, descriptors 1.80, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.54 ms a frame
+mem: 1804 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 1159 draws (7 skipped), 89 dispatches
+vk: a frame's replay time (ms): submit 8.44, draw 5.24, commands 1.44, descriptors 0.76, queue submit 0.20, slot wait 0.35, present 0.05
+vk: GPU time 11.91 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 722 draws (7 skipped), 78 dispatches
+vk: a frame's replay time (ms): submit 5.31, draw 3.29, commands 0.90, descriptors 0.48, queue submit 0.20, slot wait 0.54, present 0.05
+vk: GPU time 10.70 ms a frame
+vk: 120 presents, 36.9 fps; a frame: 4166 draws (7 skipped), 164 dispatches
+vk: a frame's replay time (ms): submit 27.10, draw 16.80, commands 4.61, descriptors 2.44, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 17.14 ms a frame
+vk: 120 presents, 49.4 fps; a frame: 2975 draws (7 skipped), 134 dispatches
+vk: a frame's replay time (ms): submit 20.24, draw 12.55, commands 3.44, descriptors 1.82, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.09 ms a frame
+vk: 120 presents, 54.4 fps; a frame: 2678 draws (7 skipped), 127 dispatches
+vk: a frame's replay time (ms): submit 18.35, draw 11.38, commands 3.12, descriptors 1.65, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.53 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 740 draws (7 skipped), 78 dispatches
+vk: a frame's replay time (ms): submit 6.22, draw 3.86, commands 1.06, descriptors 0.56, queue submit 0.20, slot wait 0.53, present 0.05
+vk: GPU time 11.48 ms a frame
+mem: 1807 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+slow: frame 840 45.0 ms: game 9.8, replay 8.1, pipelines 28.0, gpu 12.6
+vk: 120 presents, 59.9 fps; a frame: 1946 draws (7 skipped), 108 dispatches
+vk: a frame's replay time (ms): submit 13.60, draw 8.43, commands 2.31, descriptors 1.22, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.58 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1969 draws (7 skipped), 109 dispatches
+vk: a frame's replay time (ms): submit 13.46, draw 8.34, commands 2.29, descriptors 1.21, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.44 ms a frame
+slow: frame 1080 36.0 ms: game 9.8, replay 8.1, textures 19.0, gpu 12.6
+vk: 120 presents, 59.9 fps; a frame: 2201 draws (7 skipped), 115 dispatches
+vk: a frame's replay time (ms): submit 14.94, draw 9.26, commands 2.54, descriptors 1.34, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.62 ms a frame
+vk: 120 presents, 52.3 fps; a frame: 2907 draws (7 skipped), 132 dispatches
+vk: a frame's replay time (ms): submit 19.10, draw 11.84, commands 3.25, descriptors 1.72, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.44 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 852 draws (7 skipped), 81 dispatches
+vk: a frame's replay time (ms): submit 6.93, draw 4.30, commands 1.18, descriptors 0.62, queue submit 0.20, slot wait 0.41, present 0.05
+vk: GPU time 11.07 ms a frame
+slow: frame 1440 50.0 ms: game 9.8, replay 8.1, pipelines 33.0, gpu 12.6
+vk: 120 presents, 59.9 fps; a frame: 693 draws (7 skipped), 77 dispatches
+vk: a frame's replay time (ms): submit 5.84, draw 3.62, commands 0.99, descriptors 0.53, queue submit 0.20, slot wait 0.58, present 0.05
+vk: GPU time 11.59 ms a frame
+mem: 1767 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 1369 draws (7 skipped), 94 dispatches
+vk: a frame's replay time (ms): submit 10.14, draw 6.29, commands 1.72, descriptors 0.91, queue submit 0.20, slot wait 0.22, present 0.05
+vk: GPU time 12.39 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 284 draws (7 skipped), 67 dispatches
+vk: a frame's replay time (ms): submit 3.45, draw 2.14, commands 0.59, descriptors 0.31, queue submit 0.20, slot wait 0.72, present 0.05
+vk: GPU time 10.62 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1618 draws (7 skipped), 100 dispatches
+vk: a frame's replay time (ms): submit 11.19, draw 6.94, commands 1.90, descriptors 1.01, queue submit 0.20, slot wait 0.15, present 0.05
+vk: GPU time 12.70 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 452 draws (7 skipped), 71 dispatches
+vk: a frame's replay time (ms): submit 4.37, draw 2.71, commands 0.74, descriptors 0.39, queue submit 0.20, slot wait 0.63, present 0.05
+vk: GPU time 10.66 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 1022 draws (7 skipped), 85 dispatches
+vk: a frame's replay time (ms): submit 7.81, draw 4.84, commands 1.33, descriptors 0.70, queue submit 0.20, slot wait 0.38, present 0.05
+vk: GPU time 11.61 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1790 draws (7 skipped), 104 dispatches
+vk: a frame's replay time (ms): submit 12.49, draw 7.75, commands 2.12, descriptors 1.12, queue submit 0.20, slot wait 0.04, present 0.05
+vk: GPU time 12.92 ms a frame
+mem: 1712 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 2192 draws (7 skipped), 114 dispatches
+vk: a frame's replay time (ms): submit 14.84, draw 9.20, commands 2.52, descriptors 1.34, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.46 ms a frame
+vk: 120 presents, 59.7 fps; a frame: 2502 draws (7 skipped), 122 dispatches
+vk: a frame's replay time (ms): submit 16.74, draw 10.38, commands 2.85, descriptors 1.51, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.54 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 626 draws (7 skipped), 75 dispatches
+vk: a frame's replay time (ms): submit 5.46, draw 3.38, commands 0.93, descriptors 0.49, queue submit 0.20, slot wait 0.59, present 0.05
+vk: GPU time 11.34 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 2108 draws (7 skipped), 112 dispatches
+vk: a frame's replay time (ms): submit 14.57, draw 9.03, commands 2.48, descriptors 1.31, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.54 ms a frame
+vk: 120 presents, 40.9 fps; a frame: 3661 draws (7 skipped), 151 dispatches
+vk: a frame's replay time (ms): submit 24.44, draw 15.15, commands 4.15, descriptors 2.20, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.54 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 722 draws (7 skipped), 78 dispatches
+vk: a frame's replay time (ms): submit 6.15, draw 3.81, commands 1.05, descriptors 0.55, queue submit 0.20, slot wait 0.51, present 0.05
+vk: GPU time 11.25 ms a frame
+mem: 1746 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 46.4 fps; a frame: 3241 draws (7 skipped), 141 dispatches
+vk: a frame's replay time (ms): submit 21.51, draw 13.34, commands 3.66, descriptors 1.94, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 16.02 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 720 draws (7 skipped), 78 dispatches
+vk: a frame's replay time (ms): submit 6.07, draw 3.76, commands 1.03, descriptors 0.55, queue submit 0.20, slot wait 0.43, present 0.05
+vk: GPU time 10.41 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2146 draws (7 skipped), 113 dispatches
+vk: a frame's replay time (ms): submit 14.91, draw 9.24, commands 2.53, descriptors 1.34, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.70 ms a frame
+vk: 120 presents, 36.7 fps; a frame: 4109 draws (7 skipped), 162 dispatches
+vk: a frame's replay time (ms): submit 27.13, draw 16.82, commands 4.61, descriptors 2.44, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 17.00 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1884 draws (7 skipped), 107 dispatches
+vk: a frame's replay time (ms): submit 13.44, draw 8.33, commands 2.28, descriptors 1.21, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.34 ms a frame
+vk: 120 presents, 58.4 fps; a frame: 2504 draws (7 skipped), 122 dispatches
+vk: a frame's replay time (ms): submit 17.12, draw 10.61, commands 2.91, descriptors 1.54, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.47 ms a frame
+mem: 1680 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 694 draws (7 skipped), 77 dispatches
+vk: a frame's replay time (ms): submit 5.75, draw 3.56, commands 0.98, descriptors 0.52, queue submit 0.20, slot wait 0.57, present 0.05
+vk: GPU time 11.40 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 2128 draws (7 skipped), 113 dispatches
+vk: a frame's replay time (ms): submit 14.14, draw 8.77, commands 2.40, descriptors 1.27, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.65 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1777 draws (7 skipped), 104 dispatches
+vk: a frame's replay time (ms): submit 12.56, draw 7.78, commands 2.13, descriptors 1.13, queue submit 0.20, slot wait 0.02, present 0.05
+vk: GPU time 12.74 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 607 draws (7 skipped), 75 dispatches
+vk: a frame's replay time (ms): submit 5.29, draw 3.28, commands 0.90, descriptors 0.48, queue submit 0.20, slot wait 0.52, present 0.05
+vk: GPU time 10.45 ms a frame
+vk: 120 presents, 59.7 fps; a frame: 1236 draws (7 skipped), 91 dispatches
+vk: a frame's replay time (ms): submit 9.58, draw 5.94, commands 1.63, descriptors 0.86, queue submit 0.20, slot wait 0.28, present 0.05
+vk: GPU time 12.43 ms a frame
+vk: 120 presents, 39.9 fps; a frame: 3723 draws (7 skipped), 153 dispatches
+vk: a frame's replay time (ms): submit 25.00, draw 15.50, commands 4.25, descriptors 2.25, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 16.22 ms a frame
+mem: 1680 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 1873 draws (7 skipped), 107 dispatches
+vk: a frame's replay time (ms): submit 12.89, draw 7.99, commands 2.19, descriptors 1.16, queue submit 0.20, slot wait 0.03, present 0.05
+vk: GPU time 13.16 ms a frame
+vk: 120 presents, 52.8 fps; a frame: 2829 draws (7 skipped), 130 dispatches
+vk: a frame's replay time (ms): submit 18.93, draw 11.74, commands 3.22, descriptors 1.70, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.25 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 2165 draws (7 skipped), 114 dispatches
+vk: a frame's replay time (ms): submit 15.16, draw 9.40, commands 2.58, descriptors 1.36, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.95 ms a frame
+vk: 120 presents, 58.3 fps; a frame: 2556 draws (7 skipped), 124 dispatches
+vk: a frame's replay time (ms): submit 17.13, draw 10.62, commands 2.91, descriptors 1.54, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.03 ms a frame
+vk: 120 presents, 37.7 fps; a frame: 4101 draws (7 skipped), 162 dispatches
+vk: a frame's replay time (ms): submit 26.49, draw 16.42, commands 4.50, descriptors 2.38, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 16.91 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1851 draws (7 skipped), 106 dispatches
+vk: a frame's replay time (ms): submit 12.69, draw 7.87, commands 2.16, descriptors 1.14, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 11.94 ms a frame
+mem: 1656 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 890 draws (7 skipped), 82 dispatches
+vk: a frame's replay time (ms): submit 6.43, draw 3.98, commands 1.09, descriptors 0.58, queue submit 0.20, slot wait 0.55, present 0.05
+vk: GPU time 11.94 ms a frame
+vk: 120 presents, 43.2 fps; a frame: 3477 draws (7 skipped), 147 dispatches
+vk: a frame's replay time (ms): submit 23.12, draw 14.34, commands 3.93, descriptors 2.08, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.72 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1674 draws (7 skipped), 102 dispatches
+vk: a frame's replay time (ms): submit 11.50, draw 7.13, commands 1.95, descriptors 1.03, queue submit 0.20, slot wait 0.13, present 0.05
+vk: GPU time 12.80 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 2412 draws (7 skipped), 120 dispatches
+vk: a frame's replay time (ms): submit 16.23, draw 10.07, commands 2.76, descriptors 1.46, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.91 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1441 draws (7 skipped), 96 dispatches
+vk: a frame's replay time (ms): submit 10.16, draw 6.30, commands 1.73, descriptors 0.91, queue submit 0.20, slot wait 0.22, present 0.05
+vk: GPU time 12.35 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 1773 draws (7 skipped), 104 dispatches
+vk: a frame's replay time (ms): submit 12.65, draw 7.84, commands 2.15, descriptors 1.14, queue submit 0.20, slot wait 0.06, present 0.05
+vk: GPU time 13.22 ms a frame
+mem: 1607 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 55.4 fps; a frame: 2628 draws (7 skipped), 125 dispatches
+vk: a frame's replay time (ms): submit 17.99, draw 11.15, commands 3.06, descriptors 1.62, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.54 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1499 draws (7 skipped), 97 dispatches
+vk: a frame's replay time (ms): submit 11.07, draw 6.86, commands 1.88, descriptors 1.00, queue submit 0.20, slot wait 0.20, present 0.05
+vk: GPU time 13.05 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1705 draws (7 skipped), 102 dispatches
+vk: a frame's replay time (ms): submit 12.32, draw 7.64, commands 2.09, descriptors 1.11, queue submit 0.20, slot wait 0.06, present 0.05
+vk: GPU time 12.92 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 794 draws (7 skipped), 80 dispatches
+vk: a frame's replay time (ms): submit 5.83, draw 3.62, commands 0.99, descriptors 0.53, queue submit 0.20, slot wait 0.50, present 0.05
+vk: GPU time 10.82 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2526 draws (7 skipped), 123 dispatches
+vk: a frame's replay time (ms): submit 16.67, draw 10.33, commands 2.83, descriptors 1.50, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.64 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1457 draws (7 skipped), 96 dispatches
+vk: a frame's replay time (ms): submit 10.25, draw 6.36, commands 1.74, descriptors 0.92, queue submit 0.20, slot wait 0.20, present 0.05
+vk: GPU time 12.24 ms a frame
+mem: 1622 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 44.3 fps; a frame: 3356 draws (7 skipped), 144 dispatches
+vk: a frame's replay time (ms): submit 22.55, draw 13.98, commands 3.83, descriptors 2.03, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.64 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 2345 draws (7 skipped), 118 dispatches
+vk: a frame's replay time (ms): submit 15.97, draw 9.90, commands 2.72, descriptors 1.44, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.12 ms a frame
+vk: 120 presents, 59.7 fps; a frame: 2506 draws (7 skipped), 122 dispatches
+vk: a frame's replay time (ms): submit 16.73, draw 10.37, commands 2.84, descriptors 1.51, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.74 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1835 draws (7 skipped), 106 dispatches
+vk: a frame's replay time (ms): submit 12.86, draw 7.97, commands 2.19, descriptors 1.16, queue submit 0.20, slot wait 0.02, present 0.05
+vk: GPU time 13.06 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 1668 draws (7 skipped), 101 dispatches
+vk: a frame's replay time (ms): submit 12.01, draw 7.45, commands 2.04, descriptors 1.08, queue submit 0.20, slot wait 0.05, present 0.05
+vk: GPU time 12.50 ms a frame
+vk: 120 presents, 39.5 fps; a frame: 3885 draws (7 skipped), 157 dispatches
+vk: a frame's replay time (ms): submit 25.26, draw 15.66, commands 4.29, descriptors 2.27, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 16.94 ms a frame
+mem: 1594 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 567 draws (7 skipped), 74 dispatches
+vk: a frame's replay time (ms): submit 5.05, draw 3.13, commands 0.86, descriptors 0.45, queue submit 0.20, slot wait 0.61, present 0.05
+vk: GPU time 11.15 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2207 draws (7 skipped), 115 dispatches
+vk: a frame's replay time (ms): submit 14.95, draw 9.27, commands 2.54, descriptors 1.35, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.20 ms a frame
+vk: 120 presents, 43.7 fps; a frame: 3377 draws (7 skipped), 144 dispatches
+vk: a frame's replay time (ms): submit 22.84, draw 14.16, commands 3.88, descriptors 2.06, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.23 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 727 draws (7 skipped), 78 dispatches
+vk: a frame's replay time (ms): submit 5.97, draw 3.70, commands 1.02, descriptors 0.54, queue submit 0.20, slot wait 0.56, present 0.05
+vk: GPU time 11.59 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 825 draws (7 skipped), 80 dispatches
+vk: a frame's replay time (ms): submit 6.41, draw 3.98, commands 1.09, descriptors 0.58, queue submit 0.20, slot wait 0.53, present 0.05
+vk: GPU time 11.75 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 648 draws (7 skipped), 76 dispatches
+vk: a frame's replay time (ms): submit 5.00, draw 3.10, commands 0.85, descriptors 0.45, queue submit 0.20, slot wait 0.58, present 0.05
+vk: GPU time 10.77 ms a frame
+mem: 1631 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 2134 draws (7 skipped), 113 dispatches
+vk: a frame's replay time (ms): submit 14.49, draw 8.98, commands 2.46, descriptors 1.30, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 12.91 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1424 draws (7 skipped), 95 dispatches
+vk: a frame's replay time (ms): submit 10.07, draw 6.24, commands 1.71, descriptors 0.91, queue submit 0.20, slot wait 0.29, present 0.05
+vk: GPU time 12.93 ms a frame
+vk: 120 presents, 37.2 fps; a frame: 4075 draws (7 skipped), 162 dispatches
+vk: a frame's replay time (ms): submit 26.79, draw 16.61, commands 4.55, descriptors 2.41, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 16.66 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1561 draws (7 skipped), 99 dispatches
+vk: a frame's replay time (ms): submit 11.42, draw 7.08, commands 1.94, descriptors 1.03, queue submit 0.20, slot wait 0.07, present 0.05
+vk: GPU time 12.09 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 551 draws (7 skipped), 73 dispatches
+vk: a frame's replay time (ms): submit 4.74, draw 2.94, commands 0.81, descriptors 0.43, queue submit 0.20, slot wait 0.64, present 0.05
+vk: GPU time 11.17 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 873 draws (7 skipped), 82 dispatches
+vk: a frame's replay time (ms): submit 6.70, draw 4.15, commands 1.14, descriptors 0.60, queue submit 0.20, slot wait 0.57, present 0.05
+vk: GPU time 12.36 ms a frame
+mem: 1607 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 1771 draws (7 skipped), 104 dispatches
+vk: a frame's replay time (ms): submit 12.69, draw 7.87, commands 2.16, descriptors 1.14, queue submit 0.20, slot wait 0.02, present 0.05
+vk: GPU time 12.87 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 326 draws (7 skipped), 68 dispatches
+vk: a frame's replay time (ms): submit 3.70, draw 2.29, commands 0.63, descriptors 0.33, queue submit 0.20, slot wait 0.76, present 0.05
+vk: GPU time 11.33 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 777 draws (7 skipped), 79 dispatches
+vk: a frame's replay time (ms): submit 6.53, draw 4.05, commands 1.11, descriptors 0.59, queue submit 0.20, slot wait 0.47, present 0.05
+vk: GPU time 11.23 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 660 draws (7 skipped), 76 dispatches
+vk: a frame's replay time (ms): submit 5.53, draw 3.43, commands 0.94, descriptors 0.50, queue submit 0.20, slot wait 0.63, present 0.05
+vk: GPU time 11.79 ms a frame
+vk: 120 presents, 37.7 fps; a frame: 4075 draws (7 skipped), 162 dispatches
+vk: a frame's replay time (ms): submit 26.41, draw 16.37, commands 4.49, descriptors 2.38, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 17.10 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2234 draws (7 skipped), 116 dispatches
+vk: a frame's replay time (ms): submit 15.27, draw 9.47, commands 2.60, descriptors 1.37, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.17 ms a frame
+mem: 1557 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.8 fps; a frame: 1453 draws (7 skipped), 96 dispatches
+vk: a frame's replay time (ms): submit 9.95, draw 6.17, commands 1.69, descriptors 0.90, queue submit 0.20, slot wait 0.23, present 0.05
+vk: GPU time 12.20 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 758 draws (7 skipped), 79 dispatches
+vk: a frame's replay time (ms): submit 6.17, draw 3.82, commands 1.05, descriptors 0.56, queue submit 0.20, slot wait 0.54, present 0.05
+vk: GPU time 11.57 ms a frame
+vk: 120 presents, 51.0 fps; a frame: 2885 draws (7 skipped), 132 dispatches
+vk: a frame's replay time (ms): submit 19.57, draw 12.13, commands 3.33, descriptors 1.76, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.88 ms a frame
+vk: 120 presents, 56.4 fps; a frame: 2660 draws (7 skipped), 126 dispatches
+vk: a frame's replay time (ms): submit 17.71, draw 10.98, commands 3.01, descriptors 1.59, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.58 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 951 draws (7 skipped), 83 dispatches
+vk: a frame's replay time (ms): submit 7.33, draw 4.55, commands 1.25, descriptors 0.66, queue submit 0.20, slot wait 0.37, present 0.05
+vk: GPU time 11.05 ms a frame
+vk: 120 presents, 45.1 fps; a frame: 3234 draws (7 skipped), 141 dispatches
+vk: a frame's replay time (ms): submit 22.13, draw 13.72, commands 3.76, descriptors 1.99, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.43 ms a frame
+mem: 1472 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.8 fps; a frame: 2283 draws (7 skipped), 117 dispatches
+vk: a frame's replay time (ms): submit 15.24, draw 9.45, commands 2.59, descriptors 1.37, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.37 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1346 draws (7 skipped), 93 dispatches
+vk: a frame's replay time (ms): submit 10.07, draw 6.24, commands 1.71, descriptors 0.91, queue submit 0.20, slot wait 0.13, present 0.05
+vk: GPU time 11.32 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 875 draws (7 skipped), 82 dispatches
+vk: a frame's replay time (ms): submit 7.06, draw 4.37, commands 1.20, descriptors 0.63, queue submit 0.20, slot wait 0.53, present 0.05
+vk: GPU time 12.34 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2015 draws (7 skipped), 110 dispatches
+vk: a frame's replay time (ms): submit 13.65, draw 8.46, commands 2.32, descriptors 1.23, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 12.88 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2275 draws (7 skipped), 117 dispatches
+vk: a frame's replay time (ms): submit 15.64, draw 9.70, commands 2.66, descriptors 1.41, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.24 ms a frame
+vk: 120 presents, 43.0 fps; a frame: 3531 draws (7 skipped), 148 dispatches
+vk: a frame's replay time (ms): submit 23.25, draw 14.41, commands 3.95, descriptors 2.09, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 16.25 ms a frame
+mem: 1456 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 836 draws (7 skipped), 81 dispatches
+vk: a frame's replay time (ms): submit 6.30, draw 3.91, commands 1.07, descriptors 0.57, queue submit 0.20, slot wait 0.56, present 0.05
+vk: GPU time 11.93 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 882 draws (7 skipped), 82 dispatches
+vk: a frame's replay time (ms): submit 6.88, draw 4.26, commands 1.17, descriptors 0.62, queue submit 0.20, slot wait 0.41, present 0.05
+vk: GPU time 11.02 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 655 draws (7 skipped), 76 dispatches
+mem: emergency, 371 MiB free, textures let go
+vk: a frame's replay time (ms): submit 5.59, draw 3.47, commands 0.95, descriptors 0.50, queue submit 0.20, slot wait 0.51, present 0.05
+vk: GPU time 10.67 ms a frame
+vk: 120 presents, 46.8 fps; a frame: 3181 draws (7 skipped), 139 dispatches
+vk: a frame's replay time (ms): submit 21.36, draw 13.24, commands 3.63, descriptors 1.92, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.54 ms a frame
+vk: 120 presents, 46.5 fps; a frame: 3276 draws (7 skipped), 142 dispatches
+vk: a frame's replay time (ms): submit 21.45, draw 13.30, commands 3.65, descriptors 1.93, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.91 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 2316 draws (7 skipped), 118 dispatches
+vk: a frame's replay time (ms): submit 16.39, draw 10.16, commands 2.79, descriptors 1.48, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.44 ms a frame
+mem: 1379 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.8 fps; a frame: 1519 draws (7 skipped), 98 dispatches
+vk: a frame's replay time (ms): submit 10.61, draw 6.58, commands 1.80, descriptors 0.96, queue submit 0.20, slot wait 0.20, present 0.05
+vk: GPU time 12.63 ms a frame
+vk: 120 presents, 42.3 fps; a frame: 3592 draws (7 skipped), 149 dispatches
+vk: a frame's replay time (ms): submit 23.65, draw 14.66, commands 4.02, descriptors 2.13, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.85 ms a frame
+vk: 120 presents, 40.8 fps; a frame: 3638 draws (7 skipped), 151 dispatches
+vk: a frame's replay time (ms): submit 24.47, draw 15.17, commands 4.16, descriptors 2.20, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.90 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1708 draws (7 skipped), 102 dispatches
+vk: a frame's replay time (ms): submit 12.30, draw 7.63, commands 2.09, descriptors 1.11, queue submit 0.20, slot wait 0.13, present 0.05
+vk: GPU time 13.56 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1531 draws (7 skipped), 98 dispatches
+vk: a frame's replay time (ms): submit 11.05, draw 6.85, commands 1.88, descriptors 0.99, queue submit 0.20, slot wait 0.10, present 0.05
+vk: GPU time 12.07 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1791 draws (7 skipped), 104 dispatches
+vk: a frame's replay time (ms): submit 12.95, draw 8.03, commands 2.20, descriptors 1.17, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 12.59 ms a frame
+mem: 1397 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 1525 draws (7 skipped), 98 dispatches
+vk: a frame's replay time (ms): submit 10.87, draw 6.74, commands 1.85, descriptors 0.98, queue submit 0.20, slot wait 0.17, present 0.05
+vk: GPU time 12.55 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 1673 draws (7 skipped), 102 dispatches
+vk: a frame's replay time (ms): submit 12.03, draw 7.46, commands 2.05, descriptors 1.08, queue submit 0.20, slot wait 0.07, present 0.05
+vk: GPU time 12.71 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 683 draws (7 skipped), 77 dispatches
+vk: a frame's replay time (ms): submit 5.41, draw 3.35, commands 0.92, descriptors 0.49, queue submit 0.20, slot wait 0.65, present 0.05
+vk: GPU time 11.88 ms a frame
+vk: 120 presents, 54.0 fps; a frame: 2790 draws (7 skipped), 129 dispatches
+vk: a frame's replay time (ms): submit 18.46, draw 11.44, commands 3.14, descriptors 1.66, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.48 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1467 draws (7 skipped), 96 dispatches
+vk: a frame's replay time (ms): submit 10.70, draw 6.63, commands 1.82, descriptors 0.96, queue submit 0.20, slot wait 0.17, present 0.05
+vk: GPU time 12.37 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 687 draws (7 skipped), 77 dispatches
+vk: a frame's replay time (ms): submit 5.53, draw 3.43, commands 0.94, descriptors 0.50, queue submit 0.20, slot wait 0.54, present 0.05
+vk: GPU time 10.90 ms a frame
+mem: 1366 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+slow: frame 13080 50.0 ms: game 9.8, replay 8.1, pipelines 33.0, gpu 12.6
+vk: 120 presents, 59.9 fps; a frame: 1367 draws (7 skipped), 94 dispatches
+vk: a frame's replay time (ms): submit 10.07, draw 6.24, commands 1.71, descriptors 0.91, queue submit 0.20, slot wait 0.16, present 0.05
+vk: GPU time 11.68 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1741 draws (7 skipped), 103 dispatches
+vk: a frame's replay time (ms): submit 12.02, draw 7.45, commands 2.04, descriptors 1.08, queue submit 0.20, slot wait 0.09, present 0.05
+vk: GPU time 12.92 ms a frame
+slow: frame 13320 45.0 ms: game 9.8, replay 8.1, pipelines 28.0, gpu 12.6
+vk: 120 presents, 59.8 fps; a frame: 498 draws (7 skipped), 72 dispatches
+vk: a frame's replay time (ms): submit 4.75, draw 2.95, commands 0.81, descriptors 0.43, queue submit 0.20, slot wait 0.56, present 0.05
+vk: GPU time 10.34 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 601 draws (7 skipped), 75 dispatches
+vk: a frame's replay time (ms): submit 5.26, draw 3.26, commands 0.89, descriptors 0.47, queue submit 0.20, slot wait 0.55, present 0.05
+vk: GPU time 10.80 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2196 draws (7 skipped), 115 dispatches
+vk: a frame's replay time (ms): submit 14.92, draw 9.25, commands 2.54, descriptors 1.34, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.96 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2185 draws (7 skipped), 114 dispatches
+vk: a frame's replay time (ms): submit 15.35, draw 9.52, commands 2.61, descriptors 1.38, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.14 ms a frame
+mem: 1393 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.8 fps; a frame: 2049 draws (7 skipped), 111 dispatches
+vk: a frame's replay time (ms): submit 13.79, draw 8.55, commands 2.34, descriptors 1.24, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.71 ms a frame
+vk: 120 presents, 39.4 fps; a frame: 3799 draws (7 skipped), 155 dispatches
+vk: a frame's replay time (ms): submit 25.33, draw 15.70, commands 4.31, descriptors 2.28, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.87 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1834 draws (7 skipped), 106 dispatches
+vk: a frame's replay time (ms): submit 13.00, draw 8.06, commands 2.21, descriptors 1.17, queue submit 0.20, slot wait 0.04, present 0.05
+vk: GPU time 13.36 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1560 draws (7 skipped), 99 dispatches
+vk: a frame's replay time (ms): submit 10.89, draw 6.75, commands 1.85, descriptors 0.98, queue submit 0.20, slot wait 0.20, present 0.05
+vk: GPU time 12.87 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 709 draws (7 skipped), 77 dispatches
+vk: a frame's replay time (ms): submit 6.10, draw 3.78, commands 1.04, descriptors 0.55, queue submit 0.20, slot wait 0.51, present 0.05
+vk: GPU time 11.19 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 2152 draws (7 skipped), 113 dispatches
+vk: a frame's replay time (ms): submit 15.04, draw 9.32, commands 2.56, descriptors 1.35, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.70 ms a frame
+mem: 1408 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 1943 draws (7 skipped), 108 dispatches
+vk: a frame's replay time (ms): submit 13.43, draw 8.33, commands 2.28, descriptors 1.21, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.16 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 346 draws (7 skipped), 68 dispatches
+vk: a frame's replay time (ms): submit 3.57, draw 2.21, commands 0.61, descriptors 0.32, queue submit 0.20, slot wait 0.78, present 0.05
+vk: GPU time 11.36 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 474 draws (7 skipped), 72 dispatches
+vk: a frame's replay time (ms): submit 4.26, draw 2.64, commands 0.72, descriptors 0.38, queue submit 0.20, slot wait 0.63, present 0.05
+vk: GPU time 10.58 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 2339 draws (7 skipped), 118 dispatches
+vk: a frame's replay time (ms): submit 15.89, draw 9.85, commands 2.70, descriptors 1.43, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.91 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1538 draws (7 skipped), 98 dispatches
+vk: a frame's replay time (ms): submit 10.96, draw 6.79, commands 1.86, descriptors 0.99, queue submit 0.20, slot wait 0.15, present 0.05
+vk: GPU time 12.48 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 529 draws (7 skipped), 73 dispatches
+vk: a frame's replay time (ms): submit 4.88, draw 3.02, commands 0.83, descriptors 0.44, queue submit 0.20, slot wait 0.61, present 0.05
+vk: GPU time 11.01 ms a frame
+mem: 1407 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 2386 draws (7 skipped), 119 dispatches
+vk: a frame's replay time (ms): submit 16.25, draw 10.08, commands 2.76, descriptors 1.46, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.18 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 1312 draws (7 skipped), 92 dispatches
+vk: a frame's replay time (ms): submit 10.09, draw 6.25, commands 1.71, descriptors 0.91, queue submit 0.20, slot wait 0.27, present 0.05
+vk: GPU time 12.77 ms a frame
+slow: frame 15480 58.0 ms: game 9.8, replay 8.1, files 41.0, gpu 12.6
+vk: 120 presents, 59.9 fps; a frame: 524 draws (7 skipped), 73 dispatches
+vk: a frame's replay time (ms): submit 5.13, draw 3.18, commands 0.87, descriptors 0.46, queue submit 0.20, slot wait 0.56, present 0.05
+vk: GPU time 10.71 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 1743 draws (7 skipped), 103 dispatches
+vk: a frame's replay time (ms): submit 12.07, draw 7.48, commands 2.05, descriptors 1.09, queue submit 0.20, slot wait 0.13, present 0.05
+vk: GPU time 13.40 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2441 draws (7 skipped), 121 dispatches
+vk: a frame's replay time (ms): submit 16.58, draw 10.28, commands 2.82, descriptors 1.49, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.81 ms a frame
+vk: 120 presents, 47.8 fps; a frame: 3157 draws (7 skipped), 139 dispatches
+vk: a frame's replay time (ms): submit 20.89, draw 12.95, commands 3.55, descriptors 1.88, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.04 ms a frame
+mem: 1440 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.8 fps; a frame: 2025 draws (7 skipped), 110 dispatches
+vk: a frame's replay time (ms): submit 13.94, draw 8.64, commands 2.37, descriptors 1.25, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.35 ms a frame
+vk: 120 presents, 59.7 fps; a frame: 1329 draws (7 skipped), 93 dispatches
+vk: a frame's replay time (ms): submit 9.75, draw 6.05, commands 1.66, descriptors 0.88, queue submit 0.20, slot wait 0.22, present 0.05
+vk: GPU time 11.91 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1523 draws (7 skipped), 98 dispatches
+vk: a frame's replay time (ms): submit 11.00, draw 6.82, commands 1.87, descriptors 0.99, queue submit 0.20, slot wait 0.17, present 0.05
+vk: GPU time 12.68 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 519 draws (7 skipped), 73 dispatches
+vk: a frame's replay time (ms): submit 4.82, draw 2.99, commands 0.82, descriptors 0.43, queue submit 0.20, slot wait 0.62, present 0.05
+vk: GPU time 10.99 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 1358 draws (7 skipped), 94 dispatches
+vk: a frame's replay time (ms): submit 9.84, draw 6.10, commands 1.67, descriptors 0.89, queue submit 0.20, slot wait 0.26, present 0.05
+vk: GPU time 12.45 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 1448 draws (7 skipped), 96 dispatches
+vk: a frame's replay time (ms): submit 10.52, draw 6.52, commands 1.79, descriptors 0.95, queue submit 0.20, slot wait 0.26, present 0.05
+vk: GPU time 13.10 ms a frame
+mem: 1427 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.5 fps; a frame: 2546 draws (7 skipped), 123 dispatches
+vk: a frame's replay time (ms): submit 16.80, draw 10.42, commands 2.86, descriptors 1.51, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.82 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 1934 draws (7 skipped), 108 dispatches
+vk: a frame's replay time (ms): submit 13.53, draw 8.39, commands 2.30, descriptors 1.22, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 12.79 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 485 draws (7 skipped), 72 dispatches
+vk: a frame's replay time (ms): submit 4.34, draw 2.69, commands 0.74, descriptors 0.39, queue submit 0.20, slot wait 0.66, present 0.05
+vk: GPU time 10.90 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 618 draws (7 skipped), 75 dispatches
+vk: a frame's replay time (ms): submit 4.92, draw 3.05, commands 0.84, descriptors 0.44, queue submit 0.20, slot wait 0.63, present 0.05
+vk: GPU time 11.25 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1473 draws (7 skipped), 97 dispatches
+vk: a frame's replay time (ms): submit 10.78, draw 6.68, commands 1.83, descriptors 0.97, queue submit 0.20, slot wait 0.22, present 0.05
+vk: GPU time 12.99 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 2166 draws (7 skipped), 114 dispatches
+vk: a frame's replay time (ms): submit 14.96, draw 9.28, commands 2.54, descriptors 1.35, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.71 ms a frame
+mem: 1396 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.8 fps; a frame: 2106 draws (7 skipped), 112 dispatches
+vk: a frame's replay time (ms): submit 14.57, draw 9.03, commands 2.48, descriptors 1.31, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.40 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 1818 draws (7 skipped), 105 dispatches
+vk: a frame's replay time (ms): submit 12.80, draw 7.94, commands 2.18, descriptors 1.15, queue submit 0.20, slot wait 0.04, present 0.05
+vk: GPU time 13.19 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1006 draws (7 skipped), 85 dispatches
+vk: a frame's replay time (ms): submit 7.99, draw 4.96, commands 1.36, descriptors 0.72, queue submit 0.20, slot wait 0.42, present 0.05
+vk: GPU time 12.24 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 1388 draws (7 skipped), 94 dispatches
+vk: a frame's replay time (ms): submit 10.02, draw 6.21, commands 1.70, descriptors 0.90, queue submit 0.20, slot wait 0.25, present 0.05
+vk: GPU time 12.49 ms a frame
+vk: 120 presents, 59.5 fps; a frame: 2428 draws (7 skipped), 120 dispatches
+vk: a frame's replay time (ms): submit 16.71, draw 10.36, commands 2.84, descriptors 1.50, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.27 ms a frame
+slow: frame 18000 50.0 ms: game 9.8, replay 8.1, pipelines 33.0, gpu 12.6
+vk: 120 presents, 59.9 fps; a frame: 1550 draws (7 skipped), 98 dispatches
+vk: a frame's replay time (ms): submit 11.57, draw 7.17, commands 1.97, descriptors 1.04, queue submit 0.20, slot wait 0.16, present 0.05
+vk: GPU time 13.17 ms a frame
+mem: 1402 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 1673 draws (7 skipped), 102 dispatches
+vk: a frame's replay time (ms): submit 11.95, draw 7.41, commands 2.03, descriptors 1.08, queue submit 0.20, slot wait 0.15, present 0.05
+vk: GPU time 13.40 ms a frame
+vk: 120 presents, 48.7 fps; a frame: 3043 draws (7 skipped), 136 dispatches
+vk: a frame's replay time (ms): submit 20.46, draw 12.69, commands 3.48, descriptors 1.84, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.61 ms a frame
+vk: 120 presents, 53.4 fps; a frame: 2834 draws (7 skipped), 131 dispatches
+vk: a frame's replay time (ms): submit 18.68, draw 11.58, commands 3.18, descriptors 1.68, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.36 ms a frame
+vk: 120 presents, 50.4 fps; a frame: 2985 draws (7 skipped), 134 dispatches
+vk: a frame's replay time (ms): submit 19.80, draw 12.28, commands 3.37, descriptors 1.78, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.79 ms a frame
+slow: frame 18600 58.0 ms: game 9.8, replay 8.1, files 41.0, gpu 12.6
+vk: 120 presents, 45.1 fps; a frame: 3279 draws (7 skipped), 142 dispatches
+vk: a frame's replay time (ms): submit 22.12, draw 13.71, commands 3.76, descriptors 1.99, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.18 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 604 draws (7 skipped), 75 dispatches
+vk: a frame's replay time (ms): submit 5.17, draw 3.21, commands 0.88, descriptors 0.47, queue submit 0.20, slot wait 0.61, present 0.05
+vk: GPU time 11.24 ms a frame
+mem: 1396 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 1603 draws (7 skipped), 100 dispatches
+vk: a frame's replay time (ms): submit 11.36, draw 7.04, commands 1.93, descriptors 1.02, queue submit 0.20, slot wait 0.15, present 0.05
+vk: GPU time 12.84 ms a frame
+slow: frame 18960 36.0 ms: game 9.8, replay 8.1, textures 19.0, gpu 12.6
+vk: 120 presents, 59.8 fps; a frame: 1788 draws (7 skipped), 104 dispatches
+vk: a frame's replay time (ms): submit 12.17, draw 7.55, commands 2.07, descriptors 1.10, queue submit 0.20, slot wait 0.08, present 0.05
+vk: GPU time 12.96 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1641 draws (7 skipped), 101 dispatches
+vk: a frame's replay time (ms): submit 11.49, draw 7.12, commands 1.95, descriptors 1.03, queue submit 0.20, slot wait 0.11, present 0.05
+vk: GPU time 12.63 ms a frame
+vk: 120 presents, 59.7 fps; a frame: 2260 draws (7 skipped), 116 dispatches
+vk: a frame's replay time (ms): submit 15.45, draw 9.58, commands 2.63, descriptors 1.39, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.60 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1064 draws (7 skipped), 86 dispatches
+vk: a frame's replay time (ms): submit 8.08, draw 5.01, commands 1.37, descriptors 0.73, queue submit 0.20, slot wait 0.35, present 0.05
+vk: GPU time 11.63 ms a frame
+slow: frame 19440 50.0 ms: game 9.8, replay 8.1, pipelines 33.0, gpu 12.6
+vk: 120 presents, 59.8 fps; a frame: 1864 draws (7 skipped), 106 dispatches
+vk: a frame's replay time (ms): submit 13.12, draw 8.13, commands 2.23, descriptors 1.18, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 12.55 ms a frame
+mem: 1390 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.7 fps; a frame: 1670 draws (7 skipped), 101 dispatches
+vk: a frame's replay time (ms): submit 11.89, draw 7.37, commands 2.02, descriptors 1.07, queue submit 0.20, slot wait 0.10, present 0.05
+vk: GPU time 12.89 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 879 draws (7 skipped), 82 dispatches
+vk: a frame's replay time (ms): submit 6.63, draw 4.11, commands 1.13, descriptors 0.60, queue submit 0.20, slot wait 0.48, present 0.05
+vk: GPU time 11.45 ms a frame
+vk: 120 presents, 44.1 fps; a frame: 3381 draws (7 skipped), 144 dispatches
+vk: a frame's replay time (ms): submit 22.62, draw 14.03, commands 3.85, descriptors 2.04, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.70 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 772 draws (7 skipped), 79 dispatches
+vk: a frame's replay time (ms): submit 6.43, draw 3.99, commands 1.09, descriptors 0.58, queue submit 0.20, slot wait 0.51, present 0.05
+vk: GPU time 11.57 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 722 draws (7 skipped), 78 dispatches
+vk: a frame's replay time (ms): submit 5.50, draw 3.41, commands 0.94, descriptors 0.50, queue submit 0.20, slot wait 0.61, present 0.05
+vk: GPU time 11.62 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1368 draws (7 skipped), 94 dispatches
+vk: a frame's replay time (ms): submit 10.29, draw 6.38, commands 1.75, descriptors 0.93, queue submit 0.20, slot wait 0.19, present 0.05
+vk: GPU time 12.16 ms a frame
+mem: 1358 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 45.8 fps; a frame: 3374 draws (7 skipped), 144 dispatches
+vk: a frame's replay time (ms): submit 21.80, draw 13.52, commands 3.71, descriptors 1.96, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.87 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 743 draws (7 skipped), 78 dispatches
+vk: a frame's replay time (ms): submit 5.97, draw 3.70, commands 1.02, descriptors 0.54, queue submit 0.20, slot wait 0.55, present 0.05
+vk: GPU time 11.46 ms a frame
+vk: 120 presents, 53.1 fps; a frame: 2780 draws (7 skipped), 129 dispatches
+vk: a frame's replay time (ms): submit 18.81, draw 11.66, commands 3.20, descriptors 1.69, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.30 ms a frame
+vk: 120 presents, 46.7 fps; a frame: 3238 draws (7 skipped), 141 dispatches
+vk: a frame's replay time (ms): submit 21.38, draw 13.26, commands 3.63, descriptors 1.92, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.25 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 925 draws (7 skipped), 83 dispatches
+vk: a frame's replay time (ms): submit 7.46, draw 4.62, commands 1.27, descriptors 0.67, queue submit 0.20, slot wait 0.38, present 0.05
+vk: GPU time 11.24 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 474 draws (7 skipped), 72 dispatches
+vk: a frame's replay time (ms): submit 4.67, draw 2.89, commands 0.79, descriptors 0.42, queue submit 0.20, slot wait 0.63, present 0.05
+vk: GPU time 10.93 ms a frame
+mem: 1407 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 2376 draws (7 skipped), 119 dispatches
+vk: a frame's replay time (ms): submit 16.11, draw 9.99, commands 2.74, descriptors 1.45, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.18 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2348 draws (7 skipped), 118 dispatches
+vk: a frame's replay time (ms): submit 15.88, draw 9.85, commands 2.70, descriptors 1.43, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.33 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2425 draws (7 skipped), 120 dispatches
+vk: a frame's replay time (ms): submit 16.28, draw 10.09, commands 2.77, descriptors 1.47, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.08 ms a frame
+vk: 120 presents, 52.3 fps; a frame: 2822 draws (7 skipped), 130 dispatches
+vk: a frame's replay time (ms): submit 19.11, draw 11.85, commands 3.25, descriptors 1.72, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.40 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1918 draws (7 skipped), 108 dispatches
+vk: a frame's replay time (ms): submit 13.45, draw 8.34, commands 2.29, descriptors 1.21, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.48 ms a frame
+slow: frame 21600 50.0 ms: game 9.8, replay 8.1, pipelines 33.0, gpu 12.6
+vk: 120 presents, 49.5 fps; a frame: 3032 draws (7 skipped), 135 dispatches
+vk: a frame's replay time (ms): submit 20.14, draw 12.49, commands 3.42, descriptors 1.81, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.85 ms a frame
+mem: 1412 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 502 draws (7 skipped), 72 dispatches
+vk: a frame's replay time (ms): submit 4.56, draw 2.83, commands 0.78, descriptors 0.41, queue submit 0.20, slot wait 0.67, present 0.05
+vk: GPU time 11.30 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 1693 draws (7 skipped), 102 dispatches
+vk: a frame's replay time (ms): submit 11.75, draw 7.29, commands 2.00, descriptors 1.06, queue submit 0.20, slot wait 0.16, present 0.05
+vk: GPU time 13.32 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1831 draws (7 skipped), 105 dispatches
+vk: a frame's replay time (ms): submit 12.76, draw 7.91, commands 2.17, descriptors 1.15, queue submit 0.20, slot wait 0.06, present 0.05
+vk: GPU time 13.38 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2200 draws (7 skipped), 115 dispatches
+vk: a frame's replay time (ms): submit 15.09, draw 9.36, commands 2.57, descriptors 1.36, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.14 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 1310 draws (7 skipped), 92 dispatches
+vk: a frame's replay time (ms): submit 9.41, draw 5.83, commands 1.60, descriptors 0.85, queue submit 0.20, slot wait 0.27, present 0.05
+vk: GPU time 12.14 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1669 draws (7 skipped), 101 dispatches
+vk: a frame's replay time (ms): submit 11.94, draw 7.40, commands 2.03, descriptors 1.07, queue submit 0.20, slot wait 0.15, present 0.05
+vk: GPU time 13.44 ms a frame
+mem: 1396 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 1543 draws (7 skipped), 98 dispatches
+vk: a frame's replay time (ms): submit 10.74, draw 6.66, commands 1.83, descriptors 0.97, queue submit 0.20, slot wait 0.18, present 0.05
+vk: GPU time 12.50 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 2210 draws (7 skipped), 115 dispatches
+vk: a frame's replay time (ms): submit 15.26, draw 9.46, commands 2.59, descriptors 1.37, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.36 ms a frame
+vk: 120 presents, 43.3 fps; a frame: 3478 draws (7 skipped), 147 dispatches
+vk: a frame's replay time (ms): submit 23.08, draw 14.31, commands 3.92, descriptors 2.08, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.72 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 537 draws (7 skipped), 73 dispatches
+vk: a frame's replay time (ms): submit 4.63, draw 2.87, commands 0.79, descriptors 0.42, queue submit 0.20, slot wait 0.65, present 0.05
+vk: GPU time 11.15 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2370 draws (7 skipped), 119 dispatches
+vk: a frame's replay time (ms): submit 16.18, draw 10.03, commands 2.75, descriptors 1.46, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.63 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1455 draws (7 skipped), 96 dispatches
+vk: a frame's replay time (ms): submit 10.43, draw 6.47, commands 1.77, descriptors 0.94, queue submit 0.20, slot wait 0.23, present 0.05
+vk: GPU time 12.77 ms a frame
+mem: 1399 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 56.1 fps; a frame: 2610 draws (7 skipped), 125 dispatches
+vk: a frame's replay time (ms): submit 17.80, draw 11.03, commands 3.03, descriptors 1.60, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.21 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 729 draws (7 skipped), 78 dispatches
+vk: a frame's replay time (ms): submit 6.01, draw 3.73, commands 1.02, descriptors 0.54, queue submit 0.20, slot wait 0.45, present 0.05
+vk: GPU time 10.55 ms a frame
+vk: 120 presents, 59.7 fps; a frame: 599 draws (7 skipped), 75 dispatches
+vk: a frame's replay time (ms): submit 4.99, draw 3.09, commands 0.85, descriptors 0.45, queue submit 0.20, slot wait 0.55, present 0.05
+vk: GPU time 10.50 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 829 draws (7 skipped), 80 dispatches
+vk: a frame's replay time (ms): submit 6.51, draw 4.04, commands 1.11, descriptors 0.59, queue submit 0.20, slot wait 0.50, present 0.05
+vk: GPU time 11.53 ms a frame
+vk: 120 presents, 41.3 fps; a frame: 3703 draws (7 skipped), 152 dispatches
+vk: a frame's replay time (ms): submit 24.17, draw 14.99, commands 4.11, descriptors 2.18, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.79 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1658 draws (7 skipped), 101 dispatches
+vk: a frame's replay time (ms): submit 11.49, draw 7.12, commands 1.95, descriptors 1.03, queue submit 0.20, slot wait 0.15, present 0.05
+vk: GPU time 13.01 ms a frame
+mem: 1384 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 45.4 fps; a frame: 3334 draws (7 skipped), 143 dispatches
+vk: a frame's replay time (ms): submit 21.99, draw 13.63, commands 3.74, descriptors 1.98, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 16.14 ms a frame
+vk: 120 presents, 59.7 fps; a frame: 676 draws (7 skipped), 77 dispatches
+vk: a frame's replay time (ms): submit 5.33, draw 3.31, commands 0.91, descriptors 0.48, queue submit 0.20, slot wait 0.58, present 0.05
+vk: GPU time 11.18 ms a frame
+vk: 120 presents, 51.0 fps; a frame: 2946 draws (7 skipped), 133 dispatches
+vk: a frame's replay time (ms): submit 19.54, draw 12.11, commands 3.32, descriptors 1.76, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.47 ms a frame
+vk: 120 presents, 59.7 fps; a frame: 2382 draws (7 skipped), 119 dispatches
+vk: a frame's replay time (ms): submit 16.56, draw 10.27, commands 2.82, descriptors 1.49, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.64 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2129 draws (7 skipped), 113 dispatches
+vk: a frame's replay time (ms): submit 14.82, draw 9.19, commands 2.52, descriptors 1.33, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.43 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1512 draws (7 skipped), 97 dispatches
+vk: a frame's replay time (ms): submit 10.86, draw 6.74, commands 1.85, descriptors 0.98, queue submit 0.20, slot wait 0.25, present 0.05
+vk: GPU time 13.37 ms a frame
+mem: 1373 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+slow: frame 24600 50.0 ms: game 9.8, replay 8.1, pipelines 33.0, gpu 12.6
+vk: 120 presents, 59.8 fps; a frame: 1706 draws (7 skipped), 102 dispatches
+vk: a frame's replay time (ms): submit 12.27, draw 7.61, commands 2.09, descriptors 1.10, queue submit 0.20, slot wait 0.07, present 0.05
+vk: GPU time 12.95 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1288 draws (7 skipped), 92 dispatches
+vk: a frame's replay time (ms): submit 9.37, draw 5.81, commands 1.59, descriptors 0.84, queue submit 0.20, slot wait 0.32, present 0.05
+vk: GPU time 12.53 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2248 draws (7 skipped), 116 dispatches
+vk: a frame's replay time (ms): submit 15.10, draw 9.36, commands 2.57, descriptors 1.36, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.74 ms a frame
+vk: 120 presents, 47.6 fps; a frame: 3168 draws (7 skipped), 139 dispatches
+vk: a frame's replay time (ms): submit 20.98, draw 13.01, commands 3.57, descriptors 1.89, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.08 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1439 draws (7 skipped), 96 dispatches
+vk: a frame's replay time (ms): submit 10.41, draw 6.46, commands 1.77, descriptors 0.94, queue submit 0.20, slot wait 0.20, present 0.05
+vk: GPU time 12.46 ms a frame
+vk: 120 presents, 59.7 fps; a frame: 684 draws (7 skipped), 77 dispatches
+vk: a frame's replay time (ms): submit 6.10, draw 3.78, commands 1.04, descriptors 0.55, queue submit 0.20, slot wait 0.54, present 0.05
+vk: GPU time 11.55 ms a frame
+mem: 1378 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.8 fps; a frame: 2232 draws (7 skipped), 115 dispatches
+vk: a frame's replay time (ms): submit 15.51, draw 9.61, commands 2.64, descriptors 1.40, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.62 ms a frame
+vk: 120 presents, 42.8 fps; a frame: 3589 draws (7 skipped), 149 dispatches
+vk: a frame's replay time (ms): submit 23.36, draw 14.48, commands 3.97, descriptors 2.10, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 16.10 ms a frame
+vk: 120 presents, 41.9 fps; a frame: 3591 draws (7 skipped), 149 dispatches
+vk: a frame's replay time (ms): submit 23.83, draw 14.78, commands 4.05, descriptors 2.14, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 16.17 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 2135 draws (7 skipped), 113 dispatches
+vk: a frame's replay time (ms): submit 14.48, draw 8.98, commands 2.46, descriptors 1.30, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.44 ms a frame
+vk: 120 presents, 58.9 fps; a frame: 2450 draws (7 skipped), 121 dispatches
+vk: a frame's replay time (ms): submit 16.99, draw 10.53, commands 2.89, descriptors 1.53, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.22 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1434 draws (7 skipped), 96 dispatches
+vk: a frame's replay time (ms): submit 9.97, draw 6.18, commands 1.70, descriptors 0.90, queue submit 0.20, slot wait 0.24, present 0.05
+vk: GPU time 12.36 ms a frame
+mem: 1321 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 650 draws (7 skipped), 76 dispatches
+vk: a frame's replay time (ms): submit 5.21, draw 3.23, commands 0.89, descriptors 0.47, queue submit 0.20, slot wait 0.62, present 0.05
+vk: GPU time 11.39 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 626 draws (7 skipped), 75 dispatches
+vk: a frame's replay time (ms): submit 5.01, draw 3.11, commands 0.85, descriptors 0.45, queue submit 0.20, slot wait 0.53, present 0.05
+vk: GPU time 10.34 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 820 draws (7 skipped), 80 dispatches
+vk: a frame's replay time (ms): submit 6.57, draw 4.08, commands 1.12, descriptors 0.59, queue submit 0.20, slot wait 0.49, present 0.05
+vk: GPU time 11.43 ms a frame
+vk: 120 presents, 49.5 fps; a frame: 3011 draws (7 skipped), 135 dispatches
+vk: a frame's replay time (ms): submit 20.15, draw 12.50, commands 3.43, descriptors 1.81, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.37 ms a frame
+vk: 120 presents, 58.5 fps; a frame: 2456 draws (7 skipped), 121 dispatches
+vk: a frame's replay time (ms): submit 17.06, draw 10.58, commands 2.90, descriptors 1.54, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.65 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 842 draws (7 skipped), 81 dispatches
+vk: a frame's replay time (ms): submit 6.68, draw 4.14, commands 1.14, descriptors 0.60, queue submit 0.20, slot wait 0.50, present 0.05
+vk: GPU time 11.70 ms a frame
+mem: 1247 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 669 draws (7 skipped), 76 dispatches
+vk: a frame's replay time (ms): submit 5.21, draw 3.23, commands 0.89, descriptors 0.47, queue submit 0.20, slot wait 0.63, present 0.05
+vk: GPU time 11.50 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 877 draws (7 skipped), 82 dispatches
+vk: a frame's replay time (ms): submit 6.93, draw 4.29, commands 1.18, descriptors 0.62, queue submit 0.20, slot wait 0.44, present 0.05
+vk: GPU time 11.30 ms a frame
+vk: 120 presents, 42.7 fps; a frame: 3496 draws (7 skipped), 147 dispatches
+vk: a frame's replay time (ms): submit 23.37, draw 14.49, commands 3.97, descriptors 2.10, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 16.06 ms a frame
+slow: frame 27120 36.0 ms: game 9.8, replay 8.1, textures 19.0, gpu 12.6
+vk: 120 presents, 55.7 fps; a frame: 2661 draws (7 skipped), 126 dispatches
+vk: a frame's replay time (ms): submit 17.94, draw 11.13, commands 3.05, descriptors 1.62, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.20 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 1480 draws (7 skipped), 97 dispatches
+vk: a frame's replay time (ms): submit 10.52, draw 6.52, commands 1.79, descriptors 0.95, queue submit 0.20, slot wait 0.28, present 0.05
+vk: GPU time 13.29 ms a frame
+vk: 120 presents, 48.9 fps; a frame: 3125 draws (7 skipped), 138 dispatches
+vk: a frame's replay time (ms): submit 20.40, draw 12.65, commands 3.47, descriptors 1.84, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.49 ms a frame
+mem: 1274 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 1053 draws (7 skipped), 86 dispatches
+vk: a frame's replay time (ms): submit 8.16, draw 5.06, commands 1.39, descriptors 0.73, queue submit 0.20, slot wait 0.44, present 0.05
+vk: GPU time 12.60 ms a frame
+vk: 120 presents, 44.5 fps; a frame: 3355 draws (7 skipped), 144 dispatches
+vk: a frame's replay time (ms): submit 22.43, draw 13.91, commands 3.81, descriptors 2.02, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 16.05 ms a frame
+slow: frame 27720 50.0 ms: game 9.8, replay 8.1, pipelines 33.0, gpu 12.6
+vk: 120 presents, 59.9 fps; a frame: 1458 draws (7 skipped), 96 dispatches
+vk: a frame's replay time (ms): submit 11.15, draw 6.91, commands 1.90, descriptors 1.00, queue submit 0.20, slot wait 0.16, present 0.05
+vk: GPU time 12.73 ms a frame
+vk: 120 presents, 59.8 fps; a frame: 720 draws (7 skipped), 78 dispatches
+vk: a frame's replay time (ms): submit 6.27, draw 3.89, commands 1.07, descriptors 0.56, queue submit 0.20, slot wait 0.56, present 0.05
+vk: GPU time 11.83 ms a frame
+vk: 120 presents, 43.3 fps; a frame: 3458 draws (7 skipped), 146 dispatches
+vk: a frame's replay time (ms): submit 23.09, draw 14.32, commands 3.93, descriptors 2.08, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 14.88 ms a frame
+vk: 120 presents, 41.2 fps; a frame: 3661 draws (7 skipped), 151 dispatches
+vk: a frame's replay time (ms): submit 24.23, draw 15.02, commands 4.12, descriptors 2.18, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 15.90 ms a frame
+mem: 1298 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+vk: 120 presents, 59.9 fps; a frame: 2328 draws (7 skipped), 118 dispatches
+vk: a frame's replay time (ms): submit 16.38, draw 10.16, commands 2.78, descriptors 1.47, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.64 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 713 draws (7 skipped), 78 dispatches
+vk: a frame's replay time (ms): submit 5.31, draw 3.29, commands 0.90, descriptors 0.48, queue submit 0.20, slot wait 0.66, present 0.05
+vk: GPU time 11.94 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 832 draws (7 skipped), 80 dispatches
+vk: a frame's replay time (ms): submit 6.36, draw 3.94, commands 1.08, descriptors 0.57, queue submit 0.20, slot wait 0.52, present 0.05
+vk: GPU time 11.52 ms a frame
+vk: 120 presents, 59.9 fps; a frame: 852 draws (7 skipped), 81 dispatches
+vk: a frame's replay time (ms): submit 7.15, draw 4.43, commands 1.22, descriptors 0.64, queue submit 0.20, slot wait 0.47, present 0.05
+vk: GPU time 11.89 ms a frame
+vk: 120 presents, 59.7 fps; a frame: 2054 draws (7 skipped), 111 dispatches
+vk: a frame's replay time (ms): submit 14.31, draw 8.87, commands 2.43, descriptors 1.29, queue submit 0.20, slot wait 0.00, present 0.05
+vk: GPU time 13.29 ms a frame

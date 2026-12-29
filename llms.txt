@@ -1,0 +1,31 @@
+# arm64_drake-to-x86_oberon-framework
+
+> Porting ARM64 console titles (NS2 generation, SoC "Drake") to native x86-64 code on the base PS5 (SoC "Oberon"): static recompilation AArch64 to C to Zen 2, SDK-level host layer, graphics API replay as Vulkan on RADV/GFX10.1.3, native 60 Hz. Chapters, reference tables, AI skills, tools, tested example code. No game data.
+
+Start with AGENTS.md: what to read for which task, numbers, wrong assumptions. FRAMEWORK.md is docs and reference in one file.
+
+## Chapters
+- [Architecture](docs/00-architecture.md): halves, address space, threads and cores, data flow, one frame
+- [Guest](docs/01-guest.md): CPU, ABI, OS objects, GPU, graphics API
+- [Oberon](docs/02-oberon.md): CPU, GPU, memory, measured costs
+- [Feasibility](docs/03-feasibility.md)
+- [Lift](docs/04-lift.md): discovery, semantics, write marks, registers, floats, memory order, tests
+- [Host](docs/05-host.md): binding, object lookup, mutex, events, threads, memory, files, audio
+- [Replay](docs/06-replay.md): records, state, descriptors, memory, barriers, mesh as compute, pacing
+- [Shaders](docs/07-shaders.md): translation, pointers, handles, caches, lean pass, debugging
+- [Platform](docs/08-platform.md): executable, start-up, priorities, heap, faults, watchdog, display
+- [Native 60](docs/09-native-60.md): overlap, cost of a draw, lifted code, GPU, hitches
+- [Memory](docs/10-memory.md): units, thresholds, zero reclaim, cold store
+- [Picture](docs/11-picture.md), [Build](docs/12-build.md), [Testing](docs/13-testing.md)
+- [Symptoms](docs/14-symptoms.md), [Dead ends](docs/15-dead-ends.md), [Step by step](docs/16-step-by-step.md), [Checklists](docs/17-checklists.md), [Glossary](docs/18-glossary.md), [With an AI](docs/19-working-with-ai.md), [References](docs/references.md)
+
+## Reference tables
+- [A64 forms on Zen 2](reference/a64-to-zen2.md)
+- [Guest shader binaries](reference/guest-shaders.md): control section, constant banks, opcodes, mesh interface
+- [Graphics calls to Vulkan](reference/gga-to-vulkan.md): objects, properties, records, state words, formats, storage
+- [RADV on gfx1013](reference/radv-gfx1013.md): barriers, submission, memory, pipelines
+- [Console calls](reference/console-calls.md): memory, threads, GPU, video, sound, pad
+- [SDK surface](reference/sdk-surface.md): what each family must answer
+
+## Code
+- [Examples](examples/README.md), [Tools](tools/README.md)

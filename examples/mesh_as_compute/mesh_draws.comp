@@ -1,0 +1,55 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+// SPDX-License-Identifier: Apache-2.0
+#include "mesh_batch.glsl"
+layout(local_size_x = 64) in;                                         // (one workgroup a meshlet)
+layout(set = 0, binding = 0, std430) readonly buffer Meshlets { Meshlet meshlets[]; };
+layout(set = 0, binding = 1, std430) readonly buffer Positions { vec4 position[]; };
+layout(set = 0, binding = 2, std430) readonly buffer Triangles { uint triangle[]; };          // (three bytes: indices into the meshlet's vertices)
+layout(set = 0, binding = 3, std430) writeonly buffer Records { vec4 record[]; };             // (two vec4 a vertex)
+layout(set = 0, binding = 4, std430) writeonly buffer Indices { uint index[]; };
+layout(set = 0, binding = 5, std430) buffer Args { DrawArgs args[]; };
+layout(set = 0, binding = 6, std430) readonly buffer Shares { Share shares[]; };
+layout(set = 0, binding = 7, std430) buffer Counts { Used used[]; };
+layout(push_constant) uniform Push { mat4 to_clip; vec4 planes[4]; vec4 eye; uint draw, first_meshlet; } pc;
+
+shared uint first_record, first_index;                                // (this meshlet's place; ~0u: not drawn)
+
+bool visible(Meshlet m) {
+    for (int i = 0; i < 4; i++) if (dot(pc.planes[i].xyz, m.sphere.xyz) + pc.planes[i].w < -m.sphere.w) return false;
+    const vec3 to = m.sphere.xyz - pc.eye.xyz;
+    return dot(to, m.cone.xyz) < m.cone.w * length(to) + m.sphere.w;
+}
+void main() {
+    const Meshlet m = meshlets[pc.first_meshlet + gl_WorkGroupID.x];
+    const uint me = gl_LocalInvocationIndex;
+    if (me == 0u) {
+        first_record = ~0u, first_index = ~0u;
+        if (visible(m)) {
+            const Share s = shares[pc.draw];
+            const uint nv = m.vertex_count, ni = m.triangle_count * 3u;
+            const uint r = atomicAdd(used[pc.draw].records, nv), i = atomicAdd(used[pc.draw].indices, ni);     // (first come: the order of a draw's triangles is not kept. Fine for opaque, not for blended)
+            if (r + nv <= s.record_count && i + ni <= s.index_count) {
+                first_record = s.first_record + r, first_index = s.first_index + i;
+                atomicAdd(used[pc.draw].visible, 1u);
+                atomicMax(args[pc.draw].index_count, i + ni);         // (holes of refused meshlets below it hold zeros: triangles without area)
+            } else {
+                atomicAdd(used[pc.draw].refused, 1u);
+                for (uint k = i; k < min(i + ni, s.index_count); k++) index[s.first_index + k] = 0u;
+            }
+        }
+    }
+    memoryBarrierShared(), barrier();
+    if (first_record == ~0u) return;
+    if (me < m.vertex_count) {
+        const vec4 p = position[m.first_vertex + me];
+        record[(first_record + me) * 2u] = pc.to_clip * vec4(p.xyz, 1.0);
+        record[(first_record + me) * 2u + 1u] = vec4(p.w, float(gl_WorkGroupID.x), 0.0, 0.0);
+    }
+    for (uint t = me; t < m.triangle_count; t += 64u) {
+        const uint v = triangle[m.first_triangle + t];
+        index[first_index + t * 3u] = first_record + (v & 255u);
+        index[first_index + t * 3u + 1u] = first_record + (v >> 8 & 255u);
+        index[first_index + t * 3u + 2u] = first_record + (v >> 16 & 255u);
+    }
+}

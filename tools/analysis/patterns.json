@@ -1,0 +1,12 @@
+{
+  "_": "How run_summary.py finds its numbers in a log. The names in (?P<name>...) matter, the rest is yours. These fit the lines of docs/13-testing.md.",
+  "start": "start: (?P<text>.*)",
+  "window": "(?P<presents>\\d+) presents, (?P<fps>[\\d.]+) fps; a frame: (?P<draws>\\d+) draws(?: \\((?P<skipped>\\d+) skipped\\))?(?:, (?P<dispatches>\\d+) dispatches)?",
+  "replay": "replay time \\(ms\\): submit (?P<replay>[\\d.]+)(?P<phases>.*)",
+  "phase": "([a-z][a-z ]*?) ([\\d.]+)",
+  "gpu": "GPU time (?P<gpu>[\\d.]+) ms a frame",
+  "memory": "mem: (?P<free>\\d+) MiB free(?P<rest>.*)",
+  "slow": "slow: frame (?P<frame>\\d+) (?P<ms>[\\d.]+) ms: (?P<parts>.*)",
+  "part": "([a-z][a-z ]*?) ([\\d.]+)",
+  "trouble": "refused|failed|emergency|watchdog|outside its windows|no function|out of memory|page fault"
+}

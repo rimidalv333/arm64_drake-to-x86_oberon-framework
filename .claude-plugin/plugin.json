@@ -1,0 +1,8 @@
+{
+  "name": "arm64-drake-to-x86-oberon-framework",
+  "version": "2.0.0",
+  "description": "Skills for porting ARM64 console titles (NS2) to native x86-64 code on the base PS5: lift, instruction forms, host layer, graphics calls to Vulkan, shaders, frame overlap, GPU profiling, memory, crashes, logs.",
+  "author": { "name": "arm64_drake-to-x86_oberon-framework authors" },
+  "license": "Apache-2.0",
+  "keywords": ["ps5", "arm64", "static-recompilation", "vulkan", "radv", "zen2"]
+}
