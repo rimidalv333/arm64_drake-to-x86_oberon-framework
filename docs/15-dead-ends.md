@@ -39,12 +39,13 @@ Each of these looked good on paper. Most were built, measured on the console, an
 | Idea | Why not |
 |---|---|
 | Native mesh shaders | hang on this GPU |
-| Async compute on the second queue family | the driver does not run it beside graphics |
 | Barriers for the fragment stage only | artefacts, no measurable gain |
 | Depth layouts optimised by hand | the driver keeps depth compressed already |
 | Colour compression (DCC) for all targets | little gain, a new class of errors |
 | Leaving out draws by last frame's occlusion † | the title already does; twice means popping |
 | Keeping expensive passes for two frames (ambient occlusion, reflections) † | visible, unless the title itself does it |
+
+Taken off this list on 31 December 2026: async compute on the second queue family. It does run beside graphics (chapter 2, the queue families).
 
 ## 15.4 Memory
 
@@ -52,7 +53,8 @@ Each of these looked good on paper. Most were built, measured on the console, an
 |---|---|
 | Halve all textures in steps as memory sinks | everything flickers between sizes, *more* memory in motion, emergencies |
 | Keep textures as long as possible | no fewer hitches, less room, until the free memory decides the time |
-| Textures of 2,048 texels | crashed the console |
+| 2,048 texels for every texture, arrays too | crashed the console. Single textures at 2,048 have run since, but the reference title has hardly any that large: no proof yet |
+| Smaller textures by how *fast* free memory falls | every area change looks like an emergency. Played back from logs, the blur in view (levels × seconds an area) was 24,098, against 14,066 with fixed lines and 4,347 with the rule of chapter 10.6 |
 | Compress cold memory in RAM † | the CPU has no time for it in play |
 | A swap file used all the time † | reads come back in the middle of play. Use it only while memory is short, at area changes |
 
@@ -64,6 +66,7 @@ Each of these looked good on paper. Most were built, measured on the console, an
 | Extrapolating instead of interpolating † | errors at every edge |
 | Frame generation on an uneven base | looks worse than the base |
 | Optical flow alone, without the title's motion | wrong on repeating patterns and thin things |
+| Leaving out the passes that keep the interface and fast turns clean, to afford 120 | the faults they were written for come back. Make them cheaper: whole groups of tiles first, single tiles only where a group moved, and what every pixel looked up by itself made once into an image: a third to a half less on a software GPU |
 
 ## 15.6 Method
 

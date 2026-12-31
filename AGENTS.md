@@ -5,7 +5,7 @@ Framework for turning an ARM64 title of the NS2 generation (**guest**, SoC "Drak
 It holds knowledge, tables, tools and small tested code. It does not hold a title, a lifter or a renderer.
 
 ## What to read for which task
-Read what the task needs (40,000 words in all). `reference/` is for looking things up, `docs/` explains.
+Read what the task needs (42,000 words in all). `reference/` is for looking things up, `docs/` explains.
 
 | Task | Read | Skill |
 |---|---|---|
@@ -37,7 +37,7 @@ Skills are `skills/<name>/SKILL.md`: short procedures. If your program does not 
 **CPU.** 3.2 GHz. Title: logical CPUs 0-12, 0-7 on CCX0, 8-12 on CCX1, 4 MB L3 each, not shared. Miss 146 to 171 ns. Two arithmetic vector pipes. No AVX-512, no VNNI, `pdep/pext` slow. Priorities 256 … 767, lower wins, strictly.
 **System calls.** `clock_gettime` 0.8 µs, `mprotect` 26-43 µs, `munmap` 40-54 µs, fault + commit 35 µs, file write up to 60 ms, 64 KB read 0.5 ms.
 **GPU.** 36 CUs at 2.23 GHz, 32 KB instruction cache a WGP, 4 MB L2, coherent back ends. No mesh stages, ASTC, D24, DCC, VRS, INT8 dot product. NGG hangs: `RADV_DEBUG=nongg`. Any write in a barrier's source access flushes L2.
-**Memory.** 12,016 MiB direct for the title. Reserve 768 MB. Textures ≤ 1,536 texels. `.bss` ≤ 176 MB, TLS alignment ≤ 32. Units of 64 KB, imports of 2 MB, 2 MB lines for heaps.
+**Memory.** 12,016 MiB direct for the title. Reserve 768 MB. Texture arrays ≤ 1,536 texels, single textures ≤ 2,048. `.bss` ≤ 176 MB, TLS alignment ≤ 32. Units of 64 KB, imports of 2 MB, 2 MB lines for heaps.
 **Frame.** 16.68 ms at 59.94 Hz. Title, replay and GPU must *each* fit and overlap. Replay 4.4 µs a draw is excellent, 8 is where a correct renderer starts.
 
 ## Assumptions that are wrong here

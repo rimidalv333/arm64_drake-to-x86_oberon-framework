@@ -30,6 +30,9 @@ cc rrb g++ -DGIVE_BACK_DATA -std=c++20 -O2 -mavx2 -pthread $E/recorder_ring/reco
 mkdir -p cut && try "cut_function" python3 $T/edit/cut_function.py $E/cut_and_test/renderer_piece.cpp cut/piece.inc --between "struct Block" "// The best" --function pick_block --function give_back
 cc ct g++ -std=c++20 -O1 -Icut $E/cut_and_test/cut_test.cpp && try cut_and_test ./ct
 cc mg g++ -std=c++20 -O2 $E/memory_guard/memory_guard_test.cpp && try memory_guard ./mg
+cc ot gcc -O2 -pthread $E/object_table/object_table.c && try object_table ./ot
+cc otk gcc -DKEEP_FINALIZED -O2 -pthread $E/object_table/object_table.c && fails "object_table: finalized objects kept" ./otk
+cc rf gcc -O2 -mavx2 -mfma $E/ring_filter/ring_filter.c -lm && try ring_filter ./rf
 cc fp g++ -std=c++20 -O2 $E/frame_pacer/frame_pacer_test.cpp && try frame_pacer ./fp
 cc gp g++ -std=c++20 -O2 $E/guest_pointers/page_windows_test.cpp && try guest_pointers ./gp
 cc st g++ -std=c++20 -O2 $E/settings_file/settings_test.cpp && try settings_file ./st

@@ -40,10 +40,13 @@ vk: a frame's replay time (ms): submit 8.10, draw 5.20, commands 1.10, descripto
 vk: GPU time 12.40 ms a frame
 vk: frame intervals (ms): 16-18 97.2 %, 18-30 2.7 %, over 30 2, over 40 0, longest 31.4
 mem: 1430 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+flip: 30 s: 1798 pictures, 99.2 % for one refresh of 16.68 ms, 0.7 % for two, 0.1 % for longer (50.1 ms at most)
 slow: frame 81233 41.2 ms: game 12.0, replay 35.1 (pipelines 28.4), gpu 14.2
 area: loading 3.4 s, lowest free 603 MiB
 ```
 Off by default (1 to 2 % of a frame). Never one line a frame: keep a table in memory, dump it at the end. Repeated warnings: three, then at powers of two.
+
+The `flip:` line comes from the console's record of its flips: how long each picture *was on the screen*. Intervals between presents can look even while pictures stay for one refresh and for three.
 
 ## 13.4 Reading a log, in this order
 

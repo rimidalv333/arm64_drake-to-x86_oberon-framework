@@ -20,6 +20,8 @@ Small pieces for the parts that are hard to get right. Each file begins with wha
 | `self_check/` | a risky shortcut that proves itself while people play | 9 |
 | `frame_pacer/` | a cap at the screen's real rate that never fills the queue | 6 |
 | `memory_guard/` | the rules that keep 12 GB from running out, and a test that plays the bad days | 10 |
+| `object_table/` | host objects by guest address: lookups without a lock, and a table that does not grow with every hour of play. The growing one can be built, too | 5 |
+| `ring_filter/` | a lifted filter loop eight taps at a time, by a call in front of it that leaves the last tap to the loop | 5 |
 | `sampler/` | who does what and who waits for whom, without a profiler | 13 |
 | `cut_and_test/` | a real function out of a source that cannot be compiled on a PC, against a slow model | 13 |
 | `logs/` | made-up logs in the format of chapter 13, and the script that makes them | 13 |

@@ -98,10 +98,17 @@ static void on_fault(int sig, siginfo_t *si, void *uc) {
 - 59.94 Hz. Even pacing at 60: hand over one frame a refresh, about 3 ms before the blank; a frame that is late by less than 2 ms still makes it. At 30: every second blank, not every 33.33 ms.
 - 120 Hz: ask `IsOutputSupported(15)`, `ConfigureOutput(15)`, back to 1 at exit.
 - HDR10 needs no change of the driver: same buffers, another format code at registration (`examples/ps5/hdr10_output.c`), plus shaders that write PQ.
+- 120 pictures on a screen of 60: flips at the next *line* put two into each refresh, with a cut between them. For a look at the picture only.
+- Variable refresh (48 to 119.88 Hz), as far as other projects' code and simulated screens go; not yet seen on such a screen here:
+  - The title's `param.json` has to ask for it, then two calls let the output go and hold it again ([reference](../reference/console-calls.md)). Let go only after a first picture has been on the screen.
+  - Nobody flips: the link idles at 48 refreshes a second. Do not take that for a screen of 60, and do not pace by it.
+  - Hold it at an even rate for made frames and for a cap under 48.
+  - Show in the menu whether the screen really follows. It needs the TV's and the console's own settings, too.
 
 ## 8.9 Pad and sound
 
 - Pad by polling at ~250 Hz on its own thread; the guest reads the latest state plus the samples since its last call.
 - Voice coils (port type 10) take the guest's two-tone vibration nearly as it is. Switch the pad to mode 1 first, back to 2 when the port closes.
 - Pad speaker: port type 4, mono.
+- Rumble on the adaptive triggers: short pulses, and only while a trigger is held. Given to them as a steady strength, they shook in 898 of 900 steps of a test, touched or not.
 - Sound output thread: priority above the guest's threads, grain 256, three blocks ahead (16 ms).

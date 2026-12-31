@@ -76,7 +76,7 @@ Graphics core **GC 10.1.3**, LLVM target `gfx1013`, Mesa family `CYAN_SKILLFISH`
 | Family | Count | Flags | Use |
 |---|---|---|---|
 | 0 | 1 | graphics, compute, transfer, sparse | everything |
-| 1 | 4 | compute, transfer | accepted, but not run beside graphics: no gain from async compute so far |
+| 1 | 4 | compute, transfer | runs beside graphics. The reference port makes its extra frames there (frame interpolation of FSR 3.1): 3 to 4.5 ms a frame off the graphics queue |
 
 ## 2.3 Memory
 

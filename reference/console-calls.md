@@ -67,16 +67,21 @@ struct   video_buffer { void *data, *metadata, *reserved[2]; };
 int      sceVideoOutOpen(int32_t user, int32_t bus, int32_t index, const void *param);                   /* 0xff, 0, 0, NULL */
 void     sceVideoOutSetBufferAttribute2(void *attr80, uint64_t pixel_format, uint32_t tiling, uint32_t w, uint32_t h, uint64_t, uint32_t, uint64_t);   /* 80 bytes; tiling 0 = 64 KB R_X */
 int      sceVideoOutRegisterBuffers2(int32_t handle, int32_t set, int32_t start, struct video_buffer *buffers, int32_t n, void *attr, int32_t, void *option);
-int      sceVideoOutSubmitFlip(int32_t handle, int32_t index, uint32_t mode, int64_t argument);          /* mode 1: at the vertical blank */
-int      sceVideoOutGetFlipStatus(int32_t handle, uint64_t status[16]);                                  /* status[3]: the argument of the flip now on the screen */
+int      sceVideoOutSubmitFlip(int32_t handle, int32_t index, uint32_t mode, int64_t argument);          /* mode 1: at the vertical blank; 2: at the next line, a cut in the picture on a fixed screen */
+int      sceVideoOutGetFlipStatus(int32_t handle, uint64_t status[16]);                                  /* [0] flips so far, [1] process time of the last one (us), [2] its time stamp counter, [3] the argument of the flip now on the screen */
 int      sceVideoOutSetFlipRate(int32_t handle, int32_t rate);                                           /* 0: 60, 1: 30, 2: 20 */
 int      sceVideoOutWaitVblank(int32_t handle);
 int      sceVideoOutIsOutputSupported(int32_t handle, uint32_t mode, const void *, const void *, const void *);     /* mode 15: 120 Hz */
 int      sceVideoOutConfigureOutput(int32_t handle, uint32_t mode, const void *, const void *, const void *);       /* 15 to switch, 1 to go back */
 int      sceVideoOutGetDeviceCapabilityInfo_(int32_t handle, uint64_t *info, size_t size);               /* bit 0x80: HDR10 can be shown (0x181; else 0x101) */
+int32_t  sceVideoOutVrrUnpegFromFixedRate(int32_t handle);                                              /* variable refresh: the output follows the flips. System software 5.02 and later */
+int32_t  sceVideoOutVrrPegToFixedRate(int32_t handle, uint64_t, uint64_t);                              /* and is held at its rate again (0, 0) */
 ```
 - 8-bit SDR (`0x8000000000000000`, B8G8R8A8) and HDR10 (`0x8100070422000000`: red in the low 10 bits, BT.2020, PQ) buffers have the same size and tiling, only the code differs. A title may register HDR10 only if `attribute` in its `param.json` has bit `0x20000000`; else error `0x80290003`: register the same buffers as SDR at once, so that there is a picture. One kind for a run. `examples/ps5/hdr10_output.c`.
 - `0x80290009`: busy, the flip queue is full.
+- `0x8029001c`: the output is already in the state asked for (the two variable refresh calls). Not an error.
+- The SDK's stub has not got those two: link against a stub that names them. A weak import stays empty even where the function is there. On older system software the loader answers 0, or one address for both.
+- `param.json`, `attribute3`: 0x40000 asks for a variable refresh. With 0x80000 or 0x100000 beside it the console logs an unknown parameter and keeps the rate fixed.
 - The refresh is 59.94 Hz: 16.683 ms. A timer at 16.667 ms drifts through the refresh every 17 s: pace by the flip status or the blanks you counted.
 - After a flip was submitted its buffer is on the screen until the *next* flip has happened. Four buffers: one shown, one queued, one ready, one being drawn.
 

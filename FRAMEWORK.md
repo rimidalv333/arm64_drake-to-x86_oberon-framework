@@ -10,7 +10,7 @@ Framework for turning an ARM64 title of the NS2 generation (**guest**, SoC "Drak
 It holds knowledge, tables, tools and small tested code. It does not hold a title, a lifter or a renderer.
 
 ## What to read for which task
-Read what the task needs (40,000 words in all). `reference/` is for looking things up, `docs/` explains.
+Read what the task needs (42,000 words in all). `reference/` is for looking things up, `docs/` explains.
 
 | Task | Read | Skill |
 |---|---|---|
@@ -42,7 +42,7 @@ Skills are `skills/<name>/SKILL.md`: short procedures. If your program does not 
 **CPU.** 3.2 GHz. Title: logical CPUs 0-12, 0-7 on CCX0, 8-12 on CCX1, 4 MB L3 each, not shared. Miss 146 to 171 ns. Two arithmetic vector pipes. No AVX-512, no VNNI, `pdep/pext` slow. Priorities 256 … 767, lower wins, strictly.
 **System calls.** `clock_gettime` 0.8 µs, `mprotect` 26-43 µs, `munmap` 40-54 µs, fault + commit 35 µs, file write up to 60 ms, 64 KB read 0.5 ms.
 **GPU.** 36 CUs at 2.23 GHz, 32 KB instruction cache a WGP, 4 MB L2, coherent back ends. No mesh stages, ASTC, D24, DCC, VRS, INT8 dot product. NGG hangs: `RADV_DEBUG=nongg`. Any write in a barrier's source access flushes L2.
-**Memory.** 12,016 MiB direct for the title. Reserve 768 MB. Textures ≤ 1,536 texels. `.bss` ≤ 176 MB, TLS alignment ≤ 32. Units of 64 KB, imports of 2 MB, 2 MB lines for heaps.
+**Memory.** 12,016 MiB direct for the title. Reserve 768 MB. Texture arrays ≤ 1,536 texels, single textures ≤ 2,048. `.bss` ≤ 176 MB, TLS alignment ≤ 32. Units of 64 KB, imports of 2 MB, 2 MB lines for heaps.
 **Frame.** 16.68 ms at 59.94 Hz. Title, replay and GPU must *each* fit and overlap. Replay 4.4 µs a draw is excellent, 8 is where a correct renderer starts.
 
 ## Assumptions that are wrong here
@@ -327,7 +327,7 @@ Graphics core **GC 10.1.3**, LLVM target `gfx1013`, Mesa family `CYAN_SKILLFISH`
 | Family | Count | Flags | Use |
 |---|---|---|---|
 | 0 | 1 | graphics, compute, transfer, sparse | everything |
-| 1 | 4 | compute, transfer | accepted, but not run beside graphics: no gain from async compute so far |
+| 1 | 4 | compute, transfer | runs beside graphics. The reference port makes its extra frames there (frame interpolation of FSR 3.1): 3 to 4.5 ms a frame off the graphics queue |
 
 ## 2.3 Memory
 
@@ -619,6 +619,7 @@ Titles hold 130,000 live objects from their start and add 8,000 an area. Every c
 - Objects live in blocks of 1,024, **one cache line each, never freed**, only recycled: a stale pointer in a cache is checked by `key` and `kind`, not by a global generation (a global one was invalidated by 25 short-lived objects a frame and always missed).
 - A copied, zeroed or re-initialised guest struct fails the check in 1 and falls through to 2 and 3, which number it again.
 - Rehash without the live bytes held the lock for 106 ms at 524,288 slots.
+- **Finalized objects have to leave the table.** They stay for a while, because the next object at the same address takes them over. Left in until the table is half full, they were 58,000 to 75,000 after five minutes of play, 320 bytes each: 4 MB a minute without end, and the lock held for 5 ms at each doubling. Take one out when a slow sweep meets it for the second time, and move up what lies behind it (`examples/object_table/`, with lookups that take no lock).
 - Effect: 1.3 → 0.14 ms a frame of look-ups on the critical path.
 - Actors lock the same mutexes in the same order frame after frame: keep "the one locked after me last time" in the object and prefetch its line and the guest's.
 
@@ -696,6 +697,7 @@ every 5 ms (240 samples at 48 kHz):
 - Volumes ramp over a block, never step. Released buffers are reported by pointer identity, in order.
 - AVX2 for the mixing loops; no allocation, no lock a game thread can hold for long.
 - The output call blocks for a block's length: that is the clock. Never render on it.
+- **The microphone.** The title's own analysis runs each sample through filters of hundreds of taps. Lifted, one second of sound took 247 ms for 1,025 taps on a PC, and filled a low-priority core on the console: 30 to 50 fps for as long as a loud note lasts. Do all taps but the last in front of the loop and let the lifted loop do the last one, so its registers and flags stay right: 7.7 ms (`examples/ring_filter/`). A pattern for any hot loop that a patch should leave otherwise alone.
 
 ## 5.9 Video
 
@@ -1046,12 +1048,19 @@ static void on_fault(int sig, siginfo_t *si, void *uc) {
 - 59.94 Hz. Even pacing at 60: hand over one frame a refresh, about 3 ms before the blank; a frame that is late by less than 2 ms still makes it. At 30: every second blank, not every 33.33 ms.
 - 120 Hz: ask `IsOutputSupported(15)`, `ConfigureOutput(15)`, back to 1 at exit.
 - HDR10 needs no change of the driver: same buffers, another format code at registration (`examples/ps5/hdr10_output.c`), plus shaders that write PQ.
+- 120 pictures on a screen of 60: flips at the next *line* put two into each refresh, with a cut between them. For a look at the picture only.
+- Variable refresh (48 to 119.88 Hz), as far as other projects' code and simulated screens go; not yet seen on such a screen here:
+  - The title's `param.json` has to ask for it, then two calls let the output go and hold it again (reference). Let go only after a first picture has been on the screen.
+  - Nobody flips: the link idles at 48 refreshes a second. Do not take that for a screen of 60, and do not pace by it.
+  - Hold it at an even rate for made frames and for a cap under 48.
+  - Show in the menu whether the screen really follows. It needs the TV's and the console's own settings, too.
 
 ## 8.9 Pad and sound
 
 - Pad by polling at ~250 Hz on its own thread; the guest reads the latest state plus the samples since its last call.
 - Voice coils (port type 10) take the guest's two-tone vibration nearly as it is. Switch the pad to mode 1 first, back to 2 when the port closes.
 - Pad speaker: port type 4, mono.
+- Rumble on the adaptive triggers: short pulses, and only while a trigger is held. Given to them as a steady strength, they shook in 898 of 900 steps of a test, touched or not.
 - Sound output thread: priority above the guest's threads, grain 256, three blocks ahead (16 ms).
 
 ---
@@ -1323,11 +1332,12 @@ Areas left behind stay in the guest heap for a long time. Units nobody touched g
 
 ## 10.6 Textures
 
-- Budget 1.5 GB. Longest side 1,536 texels, **in code**, not as a setting: 2,048 crashed consoles. Dedicated allocations only from 1 MB (256 Ki texels) up *and only while memory is short*: one for each large image sent a console into safe mode.
+- Budget 1.5 GB. Longest side 1,536 texels for arrays and 2,048 for single textures, **in code**, not as a setting: 2,048 for all of them crashed consoles. Dedicated allocations only from 1 MB (256 Ki texels) up *and only while memory is short*: one for each large image sent a console into safe mode.
 - Suballocate: images in 32 MB blocks, buddy or TLSF; targets in their own; images whose size changes every frame (49 a second!) in 8 MB blocks apart: mixed in, they had left 31 blocks of 16 MB for 198 MB of images. Frames over 40 ms went from 7.8 to 4.8 per 5 s.
 - Age counts in *frames drawn*, not in seconds: a menu otherwise evicts the world.
 - Camera turn: past 24 MB of new textures in a frame, make the rest at 256 texels first, full size when it settles, largest on screen first.
 - Made small under pressure → later at full size again, a few a second, only above the reserve + 256 MB.
+- What a new texture may take goes by the room left and by what the area already has in view, not by how fast the room goes. Played back from logged area changes: the lowest free memory 566 MB on average, against 392 with fixed lines, and less than a third of the blur.
 - Let the old area's textures go while the screen is dark.
 - Staging: a ring of 64 to 96 MB, one use a frame in flight; never an allocation for a texture.
 
@@ -1338,6 +1348,7 @@ Areas left behind stay in the guest heap for a long time. Units nobody touched g
 - SPIR-V in memory only while translating: read it from disk by offset. ~300 MB.
 - Reflection data, names, debug strings: strip after pipeline creation.
 - 100 to 130 MB of growth an area became 24 MB over 12 areas.
+- Growth that goes on in *one* area is another thing: ask the heap by caller. In the reference port the table of mutexes and events took 4 MB a minute (chapter 5.2).
 
 ## 10.8 Fragmentation, seen
 
@@ -1384,6 +1395,13 @@ The title renders at a lower size and enlarges with a network on matrix hardware
 | reactive mask | draws with blending, into an R8 target: `alpha · strength`, maximum of what was | full-screen fog left out; thin bright streaks boosted; broad mist not |
 
 A quality ladder in steps of 5 % of the output's size, live. The interface is always drawn at the output's size: split the title's frame at its last scene pass.
+
+**A render size that changes in play**
+
+- Make the upscaler's images once, for the largest size, and tell it the smaller one: FSR 3.1 takes any `render_size` up to `max_render_size`. Made anew at each step, its 22 images cost some 250 MB at 4K while the old ones are still in use, and the history goes with them. Make them anew only when the picture is less than three quarters of them across.
+- Menu frames say nothing about the scene. Counted in, they let the scale climb while the menu is open, and play goes on too slow.
+- Leave the title's own edge smoothing out only while the upscaler moves the camera by parts of a pixel. Without that jitter FSR 3.1 smooths no edges.
+- FSR 4 costs by the *output's* pixels: 12.9 against 7.9 ms a frame at 1440p in the same place, so an estimated 11 ms more than FSR 3.1 at 4K. At 4K and 60 let FSR 3.1 draw.
 
 ## 11.2 Textures
 
@@ -1479,6 +1497,7 @@ Another clang version recorded it: `llvm-profdata merge --text` with the newer t
 What costs a profile its effect:
 - Records are matched by function name + a hash of the control flow. Change the flow and the function counts as never executed: `-O2` turns into `-Os`-like code for it. Ten changed hot functions cost more than the change brought. Re-record, or carry the counts over by structure (`tools/pgo/carry.py`, skill `carry-profile`).
 - Static functions carry their file name: keep relative names identical.
+- Nobody notices. One test build had lost the records of its texture check, its dynamic state and its hazard check, all on the path of every draw. List what has no record after each change, by the old counts, before a build goes to the console.
 - `p ? *p : make()` on class objects gets no branch count in clang 18: choose between pointers, dereference after.
 - Compare the *disassembly* of the hot path before and after: `llvm-objdump --disassemble-symbols=`, count instructions, calls, spills.
 
@@ -1554,10 +1573,13 @@ vk: a frame's replay time (ms): submit 8.10, draw 5.20, commands 1.10, descripto
 vk: GPU time 12.40 ms a frame
 vk: frame intervals (ms): 16-18 97.2 %, 18-30 2.7 %, over 30 2, over 40 0, longest 31.4
 mem: 1430 MiB free, guest 5210, driver 2980, heap 1310, textures 1105, guard 0
+flip: 30 s: 1798 pictures, 99.2 % for one refresh of 16.68 ms, 0.7 % for two, 0.1 % for longer (50.1 ms at most)
 slow: frame 81233 41.2 ms: game 12.0, replay 35.1 (pipelines 28.4), gpu 14.2
 area: loading 3.4 s, lowest free 603 MiB
 ```
 Off by default (1 to 2 % of a frame). Never one line a frame: keep a table in memory, dump it at the end. Repeated warnings: three, then at powers of two.
+
+The `flip:` line comes from the console's record of its flips: how long each picture *was on the screen*. Intervals between presents can look even while pictures stay for one refresh and for three.
 
 ## 13.4 Reading a log, in this order
 
@@ -1655,6 +1677,8 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 | Shards and wobble on walls close to the camera | the title fades near objects out of colour, but not out of depth and motion | test the title's motion against both pictures before using it |
 | The character doubled in fast turns | picture moves too far to be followed | build those frames from motion and depth alone |
 | Judder although fps are right | made and real frames shown at uneven distances | present on a thread of its own, against a clock |
+| Jagged edges with FSR 3.1, none with FSR 4 | the title's own edge smoothing left out for both, and only one of them jitters the camera | leave it out only with a jitter |
+| The picture softer for a moment at each step of the render scale | the upscaler's images made anew, its history gone | chapter 11.1 |
 
 ## 14.4 It stutters or is slow
 
@@ -1674,6 +1698,7 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 | Freezes of 1 to 2 s only while testing | the recorder of the test wrote byte by byte (`setvbuf(_IONBF)`) | one big write |
 | The replay waits on a ring that is nearly empty | the recorder's core was taken by a thread of equal priority, up to 8 ms | chapter 8.3 |
 | fps falls in step with a wait of up to 1 ms | the driver sleeps 1 ms between looks at the fence | make it 20 to 100 µs |
+| 30 to 50 fps for as long as a loud note goes into the microphone | the title's filters, lifted tap by tap, fill a core | `examples/ring_filter/` |
 
 ## 14.5 Memory
 
@@ -1681,6 +1706,8 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 |---|---|---|
 | Free memory sinks from 1.5 GB to 700 MB over an hour, then blurry ground | pages read from files or handed to the GPU stayed marked as in use for good | count uses and let go |
 | 100 to 130 MB more per new area | pipelines and modules of every area kept | let go of areas left behind |
+| Some 4 MB a minute gone for as long as one plays, and a hitch of 5 ms now and then | finalized mutexes and events kept until their table doubles | `examples/object_table/` |
+| Free memory dips when the render scale steps, most at 4K | the upscaler's images are there twice for some frames | chapter 11.1 |
 | Thousands of textures made small although "enough" is free | large imports pinned 2 to 3 GB of the title's heap | imports of 2 MB |
 | Title closes at 60 MB free while an area loads | the free number was up to 250 ms old, and the guard gave up at the same look at which its reserve would have saved it | count takings at once; reserve first |
 | Title closes after the first start's preparation | gigabytes of translator heap not returned | end the process after it, start again |
@@ -1695,6 +1722,9 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 | Hangs with a lost wake-up | condition variable signalled between check and sleep | sequence word, checked again after registering |
 | Title waits for ever at one place | a dropped movie frame, and the cutscene counts frames | the clock follows the picture shown |
 | An area's neighbour is loaded and dropped in a loop | the preload choice flickers between two | hold the choice for some frames |
+| A texture keeps old contents, once in a while | the index of GPU writes: a leaf whose first range was cut kept its old start, and the search by start took the wrong leaf | move the start, too; test the index against a plain list (18 of 1.4 million looks were wrong) |
+| Letters missing after memory was short | an upload that failed was marked as done | keep its ranges and try again 30 frames later |
+| Something shows through after a clear in the middle of a pass | the record of where draws have been was kept across the clear | begin it again |
 
 ## 14.7 Sound and input
 
@@ -1705,6 +1735,8 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 | Crackling only in busy places | audio thread below the game's in priority, or a ring too short | priority, 3 to 4 blocks |
 | Motion control dead | the pad's sensors never switched on | switch on after each connect |
 | Trigger effects do nothing | the plain call refuses some modes | read the return code, use the raw form |
+| Triggers shake all the time | the rumble's strength given to them as a steady vibration | short pulses, only while a trigger is held |
+| A buzz in the pad at strong rumble | the limiter jumped where it set in (0.16 between two samples) | clamp |
 | A menu amount always moves by one | all edits went into one slot read once a frame | a queue |
 
 ## 14.8 Wrong assumptions about formats and calls
@@ -1780,12 +1812,13 @@ Each of these looked good on paper. Most were built, measured on the console, an
 | Idea | Why not |
 |---|---|
 | Native mesh shaders | hang on this GPU |
-| Async compute on the second queue family | the driver does not run it beside graphics |
 | Barriers for the fragment stage only | artefacts, no measurable gain |
 | Depth layouts optimised by hand | the driver keeps depth compressed already |
 | Colour compression (DCC) for all targets | little gain, a new class of errors |
 | Leaving out draws by last frame's occlusion † | the title already does; twice means popping |
 | Keeping expensive passes for two frames (ambient occlusion, reflections) † | visible, unless the title itself does it |
+
+Taken off this list on 31 December 2026: async compute on the second queue family. It does run beside graphics (chapter 2, the queue families).
 
 ## 15.4 Memory
 
@@ -1793,7 +1826,8 @@ Each of these looked good on paper. Most were built, measured on the console, an
 |---|---|
 | Halve all textures in steps as memory sinks | everything flickers between sizes, *more* memory in motion, emergencies |
 | Keep textures as long as possible | no fewer hitches, less room, until the free memory decides the time |
-| Textures of 2,048 texels | crashed the console |
+| 2,048 texels for every texture, arrays too | crashed the console. Single textures at 2,048 have run since, but the reference title has hardly any that large: no proof yet |
+| Smaller textures by how *fast* free memory falls | every area change looks like an emergency. Played back from logs, the blur in view (levels × seconds an area) was 24,098, against 14,066 with fixed lines and 4,347 with the rule of chapter 10.6 |
 | Compress cold memory in RAM † | the CPU has no time for it in play |
 | A swap file used all the time † | reads come back in the middle of play. Use it only while memory is short, at area changes |
 
@@ -1805,6 +1839,7 @@ Each of these looked good on paper. Most were built, measured on the console, an
 | Extrapolating instead of interpolating † | errors at every edge |
 | Frame generation on an uneven base | looks worse than the base |
 | Optical flow alone, without the title's motion | wrong on repeating patterns and thin things |
+| Leaving out the passes that keep the interface and fast turns clean, to afford 120 | the faults they were written for come back. Make them cheaper: whole groups of tiles first, single tiles only where a group moved, and what every pixel looked up by itself made once into an image: a third to a half less on a software GPU |
 
 ## 15.6 Method
 
@@ -2296,16 +2331,21 @@ struct   video_buffer { void *data, *metadata, *reserved[2]; };
 int      sceVideoOutOpen(int32_t user, int32_t bus, int32_t index, const void *param);                   /* 0xff, 0, 0, NULL */
 void     sceVideoOutSetBufferAttribute2(void *attr80, uint64_t pixel_format, uint32_t tiling, uint32_t w, uint32_t h, uint64_t, uint32_t, uint64_t);   /* 80 bytes; tiling 0 = 64 KB R_X */
 int      sceVideoOutRegisterBuffers2(int32_t handle, int32_t set, int32_t start, struct video_buffer *buffers, int32_t n, void *attr, int32_t, void *option);
-int      sceVideoOutSubmitFlip(int32_t handle, int32_t index, uint32_t mode, int64_t argument);          /* mode 1: at the vertical blank */
-int      sceVideoOutGetFlipStatus(int32_t handle, uint64_t status[16]);                                  /* status[3]: the argument of the flip now on the screen */
+int      sceVideoOutSubmitFlip(int32_t handle, int32_t index, uint32_t mode, int64_t argument);          /* mode 1: at the vertical blank; 2: at the next line, a cut in the picture on a fixed screen */
+int      sceVideoOutGetFlipStatus(int32_t handle, uint64_t status[16]);                                  /* [0] flips so far, [1] process time of the last one (us), [2] its time stamp counter, [3] the argument of the flip now on the screen */
 int      sceVideoOutSetFlipRate(int32_t handle, int32_t rate);                                           /* 0: 60, 1: 30, 2: 20 */
 int      sceVideoOutWaitVblank(int32_t handle);
 int      sceVideoOutIsOutputSupported(int32_t handle, uint32_t mode, const void *, const void *, const void *);     /* mode 15: 120 Hz */
 int      sceVideoOutConfigureOutput(int32_t handle, uint32_t mode, const void *, const void *, const void *);       /* 15 to switch, 1 to go back */
 int      sceVideoOutGetDeviceCapabilityInfo_(int32_t handle, uint64_t *info, size_t size);               /* bit 0x80: HDR10 can be shown (0x181; else 0x101) */
+int32_t  sceVideoOutVrrUnpegFromFixedRate(int32_t handle);                                              /* variable refresh: the output follows the flips. System software 5.02 and later */
+int32_t  sceVideoOutVrrPegToFixedRate(int32_t handle, uint64_t, uint64_t);                              /* and is held at its rate again (0, 0) */
 ```
 - 8-bit SDR (`0x8000000000000000`, B8G8R8A8) and HDR10 (`0x8100070422000000`: red in the low 10 bits, BT.2020, PQ) buffers have the same size and tiling, only the code differs. A title may register HDR10 only if `attribute` in its `param.json` has bit `0x20000000`; else error `0x80290003`: register the same buffers as SDR at once, so that there is a picture. One kind for a run. `examples/ps5/hdr10_output.c`.
 - `0x80290009`: busy, the flip queue is full.
+- `0x8029001c`: the output is already in the state asked for (the two variable refresh calls). Not an error.
+- The SDK's stub has not got those two: link against a stub that names them. A weak import stays empty even where the function is there. On older system software the loader answers 0, or one address for both.
+- `param.json`, `attribute3`: 0x40000 asks for a variable refresh. With 0x80000 or 0x100000 beside it the console logs an unknown parameter and keeps the rate fixed.
 - The refresh is 59.94 Hz: 16.683 ms. A timer at 16.667 ms drifts through the refresh every 17 s: pace by the flip status or the blanks you counted.
 - After a flip was submitted its buffer is on the screen until the *next* flip has happened. Four buffers: one shown, one queued, one ready, one being drawn.
 

@@ -53,6 +53,7 @@ Another clang version recorded it: `llvm-profdata merge --text` with the newer t
 What costs a profile its effect:
 - Records are matched by function name + a hash of the control flow. Change the flow and the function counts as never executed: `-O2` turns into `-Os`-like code for it. Ten changed hot functions cost more than the change brought. Re-record, or carry the counts over by structure (`tools/pgo/carry.py`, skill `carry-profile`).
 - Static functions carry their file name: keep relative names identical.
+- Nobody notices. One test build had lost the records of its texture check, its dynamic state and its hazard check, all on the path of every draw. List what has no record after each change, by the old counts, before a build goes to the console.
 - `p ? *p : make()` on class objects gets no branch count in clang 18: choose between pointers, dereference after.
 - Compare the *disassembly* of the hot path before and after: `llvm-objdump --disassemble-symbols=`, count instructions, calls, spills.
 

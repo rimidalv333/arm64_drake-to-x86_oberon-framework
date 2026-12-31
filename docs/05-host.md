@@ -30,6 +30,7 @@ Titles hold 130,000 live objects from their start and add 8,000 an area. Every c
 - Objects live in blocks of 1,024, **one cache line each, never freed**, only recycled: a stale pointer in a cache is checked by `key` and `kind`, not by a global generation (a global one was invalidated by 25 short-lived objects a frame and always missed).
 - A copied, zeroed or re-initialised guest struct fails the check in 1 and falls through to 2 and 3, which number it again.
 - Rehash without the live bytes held the lock for 106 ms at 524,288 slots.
+- **Finalized objects have to leave the table.** They stay for a while, because the next object at the same address takes them over. Left in until the table is half full, they were 58,000 to 75,000 after five minutes of play, 320 bytes each: 4 MB a minute without end, and the lock held for 5 ms at each doubling. Take one out when a slow sweep meets it for the second time, and move up what lies behind it (`examples/object_table/`, with lookups that take no lock).
 - Effect: 1.3 → 0.14 ms a frame of look-ups on the critical path.
 - Actors lock the same mutexes in the same order frame after frame: keep "the one locked after me last time" in the object and prefetch its line and the guest's.
 
@@ -107,6 +108,7 @@ every 5 ms (240 samples at 48 kHz):
 - Volumes ramp over a block, never step. Released buffers are reported by pointer identity, in order.
 - AVX2 for the mixing loops; no allocation, no lock a game thread can hold for long.
 - The output call blocks for a block's length: that is the clock. Never render on it.
+- **The microphone.** The title's own analysis runs each sample through filters of hundreds of taps. Lifted, one second of sound took 247 ms for 1,025 taps on a PC, and filled a low-priority core on the console: 30 to 50 fps for as long as a loud note lasts. Do all taps but the last in front of the loop and let the lifted loop do the last one, so its registers and flags stay right: 7.7 ms (`examples/ring_filter/`). A pattern for any hot loop that a patch should leave otherwise alone.
 
 ## 5.9 Video
 

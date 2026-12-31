@@ -74,11 +74,12 @@ Areas left behind stay in the guest heap for a long time. Units nobody touched g
 
 ## 10.6 Textures
 
-- Budget 1.5 GB. Longest side 1,536 texels, **in code**, not as a setting: 2,048 crashed consoles. Dedicated allocations only from 1 MB (256 Ki texels) up *and only while memory is short*: one for each large image sent a console into safe mode.
+- Budget 1.5 GB. Longest side 1,536 texels for arrays and 2,048 for single textures, **in code**, not as a setting: 2,048 for all of them crashed consoles. Dedicated allocations only from 1 MB (256 Ki texels) up *and only while memory is short*: one for each large image sent a console into safe mode.
 - Suballocate: images in 32 MB blocks, buddy or TLSF; targets in their own; images whose size changes every frame (49 a second!) in 8 MB blocks apart: mixed in, they had left 31 blocks of 16 MB for 198 MB of images. Frames over 40 ms went from 7.8 to 4.8 per 5 s.
 - Age counts in *frames drawn*, not in seconds: a menu otherwise evicts the world.
 - Camera turn: past 24 MB of new textures in a frame, make the rest at 256 texels first, full size when it settles, largest on screen first.
 - Made small under pressure → later at full size again, a few a second, only above the reserve + 256 MB.
+- What a new texture may take goes by the room left and by what the area already has in view, not by how fast the room goes. Played back from logged area changes: the lowest free memory 566 MB on average, against 392 with fixed lines, and less than a third of the blur.
 - Let the old area's textures go while the screen is dark.
 - Staging: a ring of 64 to 96 MB, one use a frame in flight; never an allocation for a texture.
 
@@ -89,6 +90,7 @@ Areas left behind stay in the guest heap for a long time. Units nobody touched g
 - SPIR-V in memory only while translating: read it from disk by offset. ~300 MB.
 - Reflection data, names, debug strings: strip after pipeline creation.
 - 100 to 130 MB of growth an area became 24 MB over 12 areas.
+- Growth that goes on in *one* area is another thing: ask the heap by caller. In the reference port the table of mutexes and events took 4 MB a minute (chapter 5.2).
 
 ## 10.8 Fragmentation, seen
 

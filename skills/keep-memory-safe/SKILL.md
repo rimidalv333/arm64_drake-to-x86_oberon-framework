@@ -10,7 +10,7 @@ Read docs/10-memory.md. A shortage here is not an error code: it closes the titl
 ## A change that takes memory
 1. How much, worst case, and when (at an area's load?).
 2. The back-off first: it asks for the free room before it takes, and steps down under the 768 MB reserve. `examples/memory_guard/` has the rules and a test that plays the bad cases.
-3. Hard limits stay in code, not in settings: textures at most 1,536 texels, dedicated allocations only while memory is short, `.bss` under 176 MB.
+3. Hard limits stay in code, not in settings: texture arrays at most 1,536 texels (single textures 2,048), dedicated allocations only while memory is short, `.bss` under 176 MB.
 4. A log line with what it holds.
 
 ## A report "it closed" or "it gets blurry"

@@ -25,6 +25,13 @@ The title renders at a lower size and enlarges with a network on matrix hardware
 
 A quality ladder in steps of 5 % of the output's size, live. The interface is always drawn at the output's size: split the title's frame at its last scene pass.
 
+**A render size that changes in play**
+
+- Make the upscaler's images once, for the largest size, and tell it the smaller one: FSR 3.1 takes any `render_size` up to `max_render_size`. Made anew at each step, its 22 images cost some 250 MB at 4K while the old ones are still in use, and the history goes with them. Make them anew only when the picture is less than three quarters of them across.
+- Menu frames say nothing about the scene. Counted in, they let the scale climb while the menu is open, and play goes on too slow.
+- Leave the title's own edge smoothing out only while the upscaler moves the camera by parts of a pixel. Without that jitter FSR 3.1 smooths no edges.
+- FSR 4 costs by the *output's* pixels: 12.9 against 7.9 ms a frame at 1440p in the same place, so an estimated 11 ms more than FSR 3.1 at 4K. At 4K and 60 let FSR 3.1 draw.
+
 ## 11.2 Textures
 
 - Mip bias = `log2(render / output)`, half a level less for alpha-tested foliage, or it crawls.

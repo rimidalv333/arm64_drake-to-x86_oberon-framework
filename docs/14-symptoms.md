@@ -47,6 +47,8 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 | Shards and wobble on walls close to the camera | the title fades near objects out of colour, but not out of depth and motion | test the title's motion against both pictures before using it |
 | The character doubled in fast turns | picture moves too far to be followed | build those frames from motion and depth alone |
 | Judder although fps are right | made and real frames shown at uneven distances | present on a thread of its own, against a clock |
+| Jagged edges with FSR 3.1, none with FSR 4 | the title's own edge smoothing left out for both, and only one of them jitters the camera | leave it out only with a jitter |
+| The picture softer for a moment at each step of the render scale | the upscaler's images made anew, its history gone | chapter 11.1 |
 
 ## 14.4 It stutters or is slow
 
@@ -66,6 +68,7 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 | Freezes of 1 to 2 s only while testing | the recorder of the test wrote byte by byte (`setvbuf(_IONBF)`) | one big write |
 | The replay waits on a ring that is nearly empty | the recorder's core was taken by a thread of equal priority, up to 8 ms | chapter 8.3 |
 | fps falls in step with a wait of up to 1 ms | the driver sleeps 1 ms between looks at the fence | make it 20 to 100 µs |
+| 30 to 50 fps for as long as a loud note goes into the microphone | the title's filters, lifted tap by tap, fill a core | `examples/ring_filter/` |
 
 ## 14.5 Memory
 
@@ -73,6 +76,8 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 |---|---|---|
 | Free memory sinks from 1.5 GB to 700 MB over an hour, then blurry ground | pages read from files or handed to the GPU stayed marked as in use for good | count uses and let go |
 | 100 to 130 MB more per new area | pipelines and modules of every area kept | let go of areas left behind |
+| Some 4 MB a minute gone for as long as one plays, and a hitch of 5 ms now and then | finalized mutexes and events kept until their table doubles | `examples/object_table/` |
+| Free memory dips when the render scale steps, most at 4K | the upscaler's images are there twice for some frames | chapter 11.1 |
 | Thousands of textures made small although "enough" is free | large imports pinned 2 to 3 GB of the title's heap | imports of 2 MB |
 | Title closes at 60 MB free while an area loads | the free number was up to 250 ms old, and the guard gave up at the same look at which its reserve would have saved it | count takings at once; reserve first |
 | Title closes after the first start's preparation | gigabytes of translator heap not returned | end the process after it, start again |
@@ -87,6 +92,9 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 | Hangs with a lost wake-up | condition variable signalled between check and sleep | sequence word, checked again after registering |
 | Title waits for ever at one place | a dropped movie frame, and the cutscene counts frames | the clock follows the picture shown |
 | An area's neighbour is loaded and dropped in a loop | the preload choice flickers between two | hold the choice for some frames |
+| A texture keeps old contents, once in a while | the index of GPU writes: a leaf whose first range was cut kept its old start, and the search by start took the wrong leaf | move the start, too; test the index against a plain list (18 of 1.4 million looks were wrong) |
+| Letters missing after memory was short | an upload that failed was marked as done | keep its ranges and try again 30 frames later |
+| Something shows through after a clear in the middle of a pass | the record of where draws have been was kept across the clear | begin it again |
 
 ## 14.7 Sound and input
 
@@ -97,6 +105,8 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 | Crackling only in busy places | audio thread below the game's in priority, or a ring too short | priority, 3 to 4 blocks |
 | Motion control dead | the pad's sensors never switched on | switch on after each connect |
 | Trigger effects do nothing | the plain call refuses some modes | read the return code, use the raw form |
+| Triggers shake all the time | the rumble's strength given to them as a steady vibration | short pulses, only while a trigger is held |
+| A buzz in the pad at strong rumble | the limiter jumped where it set in (0.16 between two samples) | clamp |
 | A menu amount always moves by one | all edits went into one slot read once a frame | a queue |
 
 ## 14.8 Wrong assumptions about formats and calls
