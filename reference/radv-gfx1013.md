@@ -135,3 +135,20 @@ At the link, `--wrap=symbol` sends every *undefined* reference to `symbol` to yo
 | `pthread_create`, `…_join`, `…_detach` | names, stacks, affinity of the driver's threads |
 | `fclose`, `fflush` | writing files is slow: not under the driver's locks |
 | video-out open, attribute, register | HDR10, chapter 8 |
+| submit, a second time | packets of your own in the middle of a frame: section 8 |
+
+## 8. Packets of your own in the middle of a frame
+
+Vulkan has no call for raw packets, and a submission of their own would cut the frame in two. Without touching the driver:
+
+1. **Reserve.** At the place, record a run of `vkCmdUpdateBuffer`, 1,020 bytes each, into a scratch buffer that nobody reads. An update under 1,024 bytes goes into the command stream as it is: one `WRITE_DATA` packet of 4 + 255 words, the next one behind it. Barriers before and after, as for a compute pass.
+2. **Mark.** Fill each with a pattern, the frame's number and its own.
+3. **Replace.** Wrap `sceAgcDriverSubmitDcb` and look through the words before they go out. The run (8 updates or more) holds little but the pattern: a look every 1,500 words finds it. Check that every update is there and in order (the driver may pad between packets), copy your packets over them, and fill the rest with one `NOP` of that length. Flush those cache lines.
+4. **Count what was missed.** Then the updates write where nobody reads, and the frame keeps its old picture: nothing hangs.
+
+- Look only while a frame waits for its place: one atomic counter.
+- The driver goes on believing in its own registers. `COMPUTE_START_X…Z` and `COMPUTE_RESOURCE_LIMITS` to 0 before your packets; `COMPUTE_PGM_HI` back to the driver's value behind them (0 here: it writes it once a submission). The next pass should bind another pipeline, so that the rest is set again.
+- Time: a `RELEASE_MEM` with the GPU's clock (100 MHz) before and after.
+- Packets from somebody else's library: let through only what you understand. Registers, dispatches, signals into its own memory, and waits that an earlier signal in the same words ends. Anything else: leave the frame out. A wait that nothing ends hangs the GPU, and that can take the console's interface along.
+
+Used for chapter 11.6: more than 7,000 frames in one run, none lost.

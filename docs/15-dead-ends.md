@@ -43,6 +43,7 @@ Each of these looked good on paper. Most were built, measured on the console, an
 | Depth layouts optimised by hand | the driver keeps depth compressed already |
 | Colour compression (DCC) for all targets | little gain, a new class of errors |
 | Leaving out draws by last frame's occlusion † | the title already does; twice means popping |
+| Starting Sony's graphics library as the newer version that a console library asks for † | the driver was made for the old one, and a driver built anew makes every prepared pipeline void. Not needed: answer the call (chapter 11.6) |
 | Keeping expensive passes for two frames (ambient occlusion, reflections) † | visible, unless the title itself does it |
 
 Taken off this list on 31 December 2026: async compute on the second queue family. It does run beside graphics (chapter 2, the queue families).

@@ -28,7 +28,7 @@ Read what the task needs (42,000 words in all). `reference/` is for looking thin
 | GPU time, barriers, passes | reference/radv-gfx1013.md, docs/09 9.7 | `profile-gpu` |
 | Memory, blurry textures, closes | docs/10 | `keep-memory-safe` |
 | Console calls, threads, display, pad | reference/console-calls.md, docs/08 | |
-| Upscaler, HDR, frame generation, movies | docs/11 | |
+| Upscalers (Sony's QSSR too), HDR, frame generation, movies | docs/11 | |
 | Build, link, compiler profile | docs/12 | `carry-profile` |
 | A log from the console, sampling, GPU timing | docs/13 | `read-run-log` |
 | Any change to the code | docs/17 | `make-safe-change` |
@@ -1060,7 +1060,7 @@ static void on_fault(int sig, siginfo_t *si, void *uc) {
 - Pad by polling at ~250 Hz on its own thread; the guest reads the latest state plus the samples since its last call.
 - Voice coils (port type 10) take the guest's two-tone vibration nearly as it is. Switch the pad to mode 1 first, back to 2 when the port closes.
 - Pad speaker: port type 4, mono.
-- Rumble on the adaptive triggers: short pulses, and only while a trigger is held. Given to them as a steady strength, they shook in 898 of 900 steps of a test, touched or not.
+- Rumble on the adaptive triggers: short pulses, and only while a trigger is held. Given to them as a steady strength, they shook in 898 of 900 steps of a test, touched or not. Let the triggers go while a menu is up: the guest's pause flag covers only some of its menus.
 - Sound output thread: priority above the guest's threads, grain 256, three blocks ahead (16 ms).
 
 ---
@@ -1269,6 +1269,7 @@ A title sees 12,016 MB of direct memory here. The guest had ~9 GB for itself on 
 | host heap: programs, pipelines, tables, C++ | 1 to 1.7 |
 | executable | 0.4 |
 | free | 1 to 2; 0.6 for moments while an area loads |
+| the same at 4K output | driver 3.4 to 4, free 0.7 to 1.5. Under the 384 MB line for moments in two runs of four |
 
 ## 10.2 The unit table
 
@@ -1381,6 +1382,7 @@ The title renders at a lower size and enlarges with a network on matrix hardware
 |---|---|---|
 | FSR 3.1 | 1.1 to 1.2 ms at 1080p | the workhorse |
 | FSR 4, small INT8 network | FSR 3.1 + ~5 ms at 1440p, up to 112 MB | replace each `OpSDot` with four multiplications and adds: bit-exact on hardware without the instruction. Unroll its loops over kernel taps in SPIR-V, or every index is a counter |
+| QSSR, the network of the PS5 Pro | 1.8 ms at 1440p from 90 %, 2.85 ms at 4K from 75 % (FSR 3.1 at 1440p: 1.44 ms) | experimental, only from the player's own library: 11.6 |
 | spatial only | a full-screen pass or two | when no motion data can be had |
 
 **Inputs, and where to get them**
@@ -1401,7 +1403,7 @@ A quality ladder in steps of 5 % of the output's size, live. The interface is al
 - Make the upscaler's images once, for the largest size, and tell it the smaller one: FSR 3.1 takes any `render_size` up to `max_render_size`. Made anew at each step, its 22 images cost some 250 MB at 4K while the old ones are still in use, and the history goes with them. Make them anew only when the picture is less than three quarters of them across.
 - Menu frames say nothing about the scene. Counted in, they let the scale climb while the menu is open, and play goes on too slow.
 - Leave the title's own edge smoothing out only while the upscaler moves the camera by parts of a pixel. Without that jitter FSR 3.1 smooths no edges.
-- FSR 4 costs by the *output's* pixels: 12.9 against 7.9 ms a frame at 1440p in the same place, so an estimated 11 ms more than FSR 3.1 at 4K. At 4K and 60 let FSR 3.1 draw.
+- FSR 4 costs by the *output's* pixels: 12.9 against 7.9 ms a frame at 1440p in the same place, so an estimated 11 ms more than FSR 3.1 at 4K. At 4K and 60 let FSR 3.1 draw. Measured so: 59.9 fps median and 59.0 on average over 8 minutes, 13.9 ms of the GPU a frame (median), the scale between 60 and 70 %.
 
 ## 11.2 Textures
 
@@ -1438,6 +1440,36 @@ A bridge, not the goal: 30 shown as 60, or 60 as 120. It does not make the title
 - If pictures are dropped the cutscene's clock must follow the picture *shown*: some stories wait for the last frame's number.
 - Fonts for other scripts are large: load what the chosen language needs.
 - Button prompts: draw your own symbols into the title's font or layout textures at the size they have.
+
+## 11.6 Sony's QSSR on a base console (experimental)
+
+`libScePsmlMfsr2b.prx`, the upscaler of the PS5 Pro, comes with some PS5 games, and its GPU programs run on the base console's GPU as they are. It is Sony's: never ship it, link against it or pass it on. Read the player's own decrypted file at start, and keep another upscaler ready for everybody else. All of this was seen on one console (system software 13.00) with one build of the file (version 1.1, 927,818 bytes) in one evening.
+
+| | 1440p from 2328×1310 | 4K from 2880×1620 |
+|---|---|---|
+| its GPU time | 1.8 ms, 2.3 at the longest | 2.85 ms, 3.35 at the longest |
+| its memory | 67 MB | 97 MB |
+| the reference title with it | 10.0 ms of the GPU, 59.9 fps median | 13.8 ms, 59.9 fps median |
+
+Its time goes by the size it works at **inside**, about 0.6 ms and 21 MB for each million pixels, and hardly by the output's. That size is fixed when its context is made; it and the output are multiples of 8. The picture may be any size up to it, down to a fifth of the output. So with a render scale that moves, make it for the scale's upper limit, and set that limit lower at 4K.
+
+**It expects a game that draws with Sony's graphics library. Beside a Vulkan driver:**
+
+| What is in the way | What to do |
+|---|---|
+| the loader refuses a library marked for a newer SDK than the title | at each start write a copy with the title's two SDK words (segment type 0x61000002, +0x10 and +0x14), and load that |
+| it wants to start the graphics library as version 13, the driver has started it as 8 | answer that call yourself: done. No word of a frame's commands depends on the version |
+| its imports are bound before you can answer them | in the copy, its jump through the import table becomes `mov rax, address; jmp rax`: 12 of the 16 bytes a jump has |
+| it maps its memory itself | give it a buffer of the driver's, visible to the host and with a device address. Here the GPU's address is the CPU's: one pointer serves both |
+| it writes its commands into a command buffer of Sony's form, ~3,700 words a frame | let it write into that buffer, then put them into the frame: radv-gfx1013 section 8 |
+| its signals must be set back at the start of each frame, by a fill from the graphics library | let that run if the GPU may read its program; else a `DMA_DATA` from words among the commands. Left out, its waits are over before the work is done |
+| the GPU may not read the library's programs where the loader put them | ask `sceKernelQueryMemoryProtection`, add the right, or copy the segment |
+
+- **Inputs** are those of FSR, with the same signs: linear colour, depth with a flag for reversed Z, motion in drawn pixels towards the frame before, jitter. There is no reactive mask. Pictures go in as the GPU's own 8-word descriptors: the driver's `GetDescriptorEXT` writes them.
+- **Stand-in:** until the library is loaded, without room for its memory (its size + 512 MB free), and after three failed frames, the other upscaler draws. Load it on a thread of its own.
+- **Not known yet:** its picture beside FSR 4's on a 4K screen, other builds of the file, other system software, made frames and HDR behind it.
+
+Working code: `host/ps5/qssr.c` and `gpu/vk/vk_qssr.cpp` of [longshot-oberon](https://github.com/rimidalv333/longshot-oberon) (GPL-3.0). That the library runs on a base console, and what its functions take, was found by qssr-bridge and VI.QSSR (credits).
 
 ---
 
@@ -1482,6 +1514,7 @@ link       --gc-sections --exclude-libs=ALL --eh-frame-hdr -z max-page-size=0x40
 - Files over 20 MB, functions over 1 MB: cut (chapter 4.9). Compile time grows faster than size.
 - **Object cache:** key = hash(compiler id, flags with paths made relative, source bytes, bytes of every header it read). Headers from the last `-MMD` list, checked again. Never time stamps, never absolute paths. Leave include *folders* out of the key only if every header's identity is in it: an object compiled against another copy of a header with the same name once gave two layouts for one struct.
 - Order of work: longest first, by last time's seconds, or one 20-minute file runs alone at the end. `tools/build/compare_jobs.py` tells before a build how many files a change touches.
+- **A step that crashes** is started again, twice at most, and the build says so at its end. A generated file that does not compile is made again, not kept: kept, it stops every later run at the same place. In a batch file look at the builder's own exit code, or its crash ends in "Done".
 
 ## 12.4 Source lists
 
@@ -1549,6 +1582,7 @@ One round on the console costs 15 to 40 minutes. Everything that can be checked 
 | thread tests | writers and readers without pause; ThreadSanitizer; `sched_yield` at interesting places; a run on Arm or a model checker for real memory orders | races |
 | shaders | software Vulkan (lavapipe), result against a C version (`examples/vk_compute/`) | packing, offsets, missing barriers |
 | SPIR-V passes | `spirv-val` over everything written; old and new on the same input, bits compared | invalid or changed programs |
+| a library of the console | its segments mapped on the PC, its imports answered by stand-ins, and a small "GPU" that runs the words it writes: signals, waits, clocks, several frames behind | wrong layouts, waits that nothing ends, lost frames. Three faults went before the console saw the first frame of chapter 11.6, and that ran at once |
 | the whole title | the PC build of the same sources, under a debugger, with validation layers | most of the host, half of the renderer |
 
 **Plant mistakes.** Break the code in several ways and see whether the test notices: of 18 planted faults 16 were found, 2 were harmless. A test that never failed proves nothing. ThreadSanitizer on the ring of `examples/recorder_ring/` found a real one that two million ordinary rounds had passed.
@@ -1583,6 +1617,7 @@ The `flip:` line comes from the console's record of its flips: how long each pic
 
 ## 13.4 Reading a log, in this order
 
+0. How many runs are in the file? Cut it at the title's start line, and let each run speak for itself. A run with the quiet log has no frame rates, but its memory guard's lines count.
 1. First line: the build you think? Which settings differ?
 2. `refused`, `failed`, `emergency`, `watchdog`, `outside`, `no function`.
 3. fps by draw bucket (`run_summary.py`): which bucket is under the target?
@@ -1646,6 +1681,7 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 | "duplicate symbol" or strange missing ones at the link | files of an older state still lie in the tree and are compiled | explicit source lists (chapter 12.4) |
 | Every free lock looks held, the first allocation aborts | owner handle in the thread region (+0x110) not filled | reference/sdk-surface.md section 4 |
 | `thread_local` data shared by all threads, or not initialised | TLS segment behind `.data`, or emulated TLS mixed with native | chapter 8.1; the check at start |
+| A library of the console is refused at load | marked for a newer SDK than the title | a copy with the title's mark (chapter 11.6) |
 | Title waits for ever before its first frame | an audio, vsync or focus event never comes | log every wait over 2 s with the object's creator |
 
 ## 14.2 Objects and light
@@ -1736,6 +1772,7 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 | Motion control dead | the pad's sensors never switched on | switch on after each connect |
 | Trigger effects do nothing | the plain call refuses some modes | read the return code, use the raw form |
 | Triggers shake all the time | the rumble's strength given to them as a steady vibration | short pulses, only while a trigger is held |
+| Triggers stay heavy in menus | the guest's pause flag covers only some of its menus | ask for each kind of menu, your own too |
 | A buzz in the pad at strong rumble | the limiter jumped where it set in (0.16 between two samples) | clamp |
 | A menu amount always moves by one | all edits went into one slot read once a frame | a queue |
 
@@ -1816,6 +1853,7 @@ Each of these looked good on paper. Most were built, measured on the console, an
 | Depth layouts optimised by hand | the driver keeps depth compressed already |
 | Colour compression (DCC) for all targets | little gain, a new class of errors |
 | Leaving out draws by last frame's occlusion † | the title already does; twice means popping |
+| Starting Sony's graphics library as the newer version that a console library asks for † | the driver was made for the old one, and a driver built anew makes every prepared pipeline void. Not needed: answer the call (chapter 11.6) |
 | Keeping expensive passes for two frames (ambient occlusion, reflections) † | visible, unless the title itself does it |
 
 Taken off this list on 31 December 2026: async compute on the second queue family. It does run beside graphics (chapter 2, the queue families).
@@ -2131,6 +2169,8 @@ Public sources. Links change; search for the name if one is dead.
 - **PS5 payload SDK**: <https://github.com/ps5-payload-dev/sdk>. Headers, stubs, start-up code.
 - **PS5_Vulkan** and **PS5_Mesa**: <https://github.com/mihawk-99/PS5_Vulkan>, <https://github.com/mihawk-99/PS5_Mesa>. The driver, its platform layer, the link recipe and converter.
 - **Longshot**: <https://git.magicbean.dev/MagicBeanDev/Longshot>. A GPL-3.0 static recompilation of an NS2 title for the PC: lifter, host layer, replay renderer.
+- **client-ps5** <https://github.com/punktfunk/client-ps5>, **ProsperoLight** <https://github.com/BlackBearRevived/ProsperoLight>: display calls, HDR10, variable refresh.
+- **qssr-bridge** <https://github.com/mtp-24/qssr-bridge>, **VI.QSSR** <https://github.com/Clippy95/VI.QSSR>: Sony's QSSR on a base console (GPL-3.0).
 - **dav1d** <https://github.com/videolan/dav1d>, FFmpeg, libopus, zstd, **Dear ImGui** <https://github.com/ocornut/imgui>.
 
 ## Tools
@@ -2322,6 +2362,8 @@ struct   agc_submit { void *words; uint32_t word_count; uint8_t flag, padding[3]
 int32_t  sceAgcDriverSubmitDcb(struct agc_submit *description);     /* the Vulkan driver does this for you */
 int32_t  sceAgcSuspendPoint(void);                                  /* may block 1.3 ms; without it work can wait a refresh */
 ```
+The Vulkan driver starts Sony's graphics library as version 8. A second library that asks for a newer one has to be told that this is done: chapter 11.6.
+
 A title that submits nothing for a few seconds is fine. A GPU that does not finish within some seconds takes the title down, sometimes the console: own watchdog at 3 s.
 
 ## 4. Video output
@@ -2408,6 +2450,16 @@ Pads belong to users: enumerate the logged-in ones (`sceUserServiceGetLoginUserI
 - Leaving: `sceSystemServiceLoadExec("exit", NULL)`, then sleep for ever. `exit()` or returning from the entry point is reported as a crash.
 - `sceKernelDebugOutText(0, text)`: the kernel log. Several hundred lines a second cost percents of a core.
 - Files: the title's folder is `/app0`. Writes in it work for homebrew titles, slowly: ~60 ms a call whatever its size.
+
+## 7. Libraries
+
+```c
+int32_t  sceKernelLoadStartModule(const char *path, size_t args, const void *argp, uint32_t flags, const void *option, int *result);    /* > 0: its handle */
+int32_t  sceKernelDlsym(int32_t module, const char *name, void **at);                                   /* C++ functions by their mangled names */
+int32_t  sceKernelGetModuleInfo(int32_t module, void *info);                                            /* 352 bytes, the first 8 hold that size; up to 4 segments: address, size, rights */
+```
+- A library marked for a newer SDK than the title's is refused.
+- Before you call it: is it where the answer says? Compare 64 bytes of its constants with the file.
 
 ---
 
@@ -2863,6 +2915,23 @@ At the link, `--wrap=symbol` sends every *undefined* reference to `symbol` to yo
 | `pthread_create`, `…_join`, `…_detach` | names, stacks, affinity of the driver's threads |
 | `fclose`, `fflush` | writing files is slow: not under the driver's locks |
 | video-out open, attribute, register | HDR10, chapter 8 |
+| submit, a second time | packets of your own in the middle of a frame: section 8 |
+
+## 8. Packets of your own in the middle of a frame
+
+Vulkan has no call for raw packets, and a submission of their own would cut the frame in two. Without touching the driver:
+
+1. **Reserve.** At the place, record a run of `vkCmdUpdateBuffer`, 1,020 bytes each, into a scratch buffer that nobody reads. An update under 1,024 bytes goes into the command stream as it is: one `WRITE_DATA` packet of 4 + 255 words, the next one behind it. Barriers before and after, as for a compute pass.
+2. **Mark.** Fill each with a pattern, the frame's number and its own.
+3. **Replace.** Wrap `sceAgcDriverSubmitDcb` and look through the words before they go out. The run (8 updates or more) holds little but the pattern: a look every 1,500 words finds it. Check that every update is there and in order (the driver may pad between packets), copy your packets over them, and fill the rest with one `NOP` of that length. Flush those cache lines.
+4. **Count what was missed.** Then the updates write where nobody reads, and the frame keeps its old picture: nothing hangs.
+
+- Look only while a frame waits for its place: one atomic counter.
+- The driver goes on believing in its own registers. `COMPUTE_START_X…Z` and `COMPUTE_RESOURCE_LIMITS` to 0 before your packets; `COMPUTE_PGM_HI` back to the driver's value behind them (0 here: it writes it once a submission). The next pass should bind another pipeline, so that the rest is set again.
+- Time: a `RELEASE_MEM` with the GPU's clock (100 MHz) before and after.
+- Packets from somebody else's library: let through only what you understand. Registers, dispatches, signals into its own memory, and waits that an earlier signal in the same words ends. Anything else: leave the frame out. A wait that nothing ends hangs the GPU, and that can take the console's interface along.
+
+Used for chapter 11.6: more than 7,000 frames in one run, none lost.
 
 ---
 

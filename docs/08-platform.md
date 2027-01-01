@@ -110,5 +110,5 @@ static void on_fault(int sig, siginfo_t *si, void *uc) {
 - Pad by polling at ~250 Hz on its own thread; the guest reads the latest state plus the samples since its last call.
 - Voice coils (port type 10) take the guest's two-tone vibration nearly as it is. Switch the pad to mode 1 first, back to 2 when the port closes.
 - Pad speaker: port type 4, mono.
-- Rumble on the adaptive triggers: short pulses, and only while a trigger is held. Given to them as a steady strength, they shook in 898 of 900 steps of a test, touched or not.
+- Rumble on the adaptive triggers: short pulses, and only while a trigger is held. Given to them as a steady strength, they shook in 898 of 900 steps of a test, touched or not. Let the triggers go while a menu is up: the guest's pause flag covers only some of its menus.
 - Sound output thread: priority above the guest's threads, grain 256, three blocks ahead (16 ms).

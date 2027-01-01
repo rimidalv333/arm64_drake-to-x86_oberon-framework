@@ -38,6 +38,7 @@ link       --gc-sections --exclude-libs=ALL --eh-frame-hdr -z max-page-size=0x40
 - Files over 20 MB, functions over 1 MB: cut (chapter 4.9). Compile time grows faster than size.
 - **Object cache:** key = hash(compiler id, flags with paths made relative, source bytes, bytes of every header it read). Headers from the last `-MMD` list, checked again. Never time stamps, never absolute paths. Leave include *folders* out of the key only if every header's identity is in it: an object compiled against another copy of a header with the same name once gave two layouts for one struct.
 - Order of work: longest first, by last time's seconds, or one 20-minute file runs alone at the end. `tools/build/compare_jobs.py` tells before a build how many files a change touches.
+- **A step that crashes** is started again, twice at most, and the build says so at its end. A generated file that does not compile is made again, not kept: kept, it stops every later run at the same place. In a batch file look at the builder's own exit code, or its crash ends in "Done".
 
 ## 12.4 Source lists
 

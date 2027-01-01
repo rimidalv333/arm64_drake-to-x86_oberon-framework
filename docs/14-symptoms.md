@@ -16,6 +16,7 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 | "duplicate symbol" or strange missing ones at the link | files of an older state still lie in the tree and are compiled | explicit source lists (chapter 12.4) |
 | Every free lock looks held, the first allocation aborts | owner handle in the thread region (+0x110) not filled | [reference/sdk-surface.md](../reference/sdk-surface.md) section 4 |
 | `thread_local` data shared by all threads, or not initialised | TLS segment behind `.data`, or emulated TLS mixed with native | chapter 8.1; the check at start |
+| A library of the console is refused at load | marked for a newer SDK than the title | a copy with the title's mark (chapter 11.6) |
 | Title waits for ever before its first frame | an audio, vsync or focus event never comes | log every wait over 2 s with the object's creator |
 
 ## 14.2 Objects and light
@@ -106,6 +107,7 @@ Real cases from the reference port. Search here first. "Ruled out" saves you the
 | Motion control dead | the pad's sensors never switched on | switch on after each connect |
 | Trigger effects do nothing | the plain call refuses some modes | read the return code, use the raw form |
 | Triggers shake all the time | the rumble's strength given to them as a steady vibration | short pulses, only while a trigger is held |
+| Triggers stay heavy in menus | the guest's pause flag covers only some of its menus | ask for each kind of menu, your own too |
 | A buzz in the pad at strong rumble | the limiter jumped where it set in (0.16 between two samples) | clamp |
 | A menu amount always moves by one | all edits went into one slot read once a frame | a queue |
 

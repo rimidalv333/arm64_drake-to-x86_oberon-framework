@@ -32,6 +32,8 @@ Public sources. Links change; search for the name if one is dead.
 - **PS5 payload SDK**: <https://github.com/ps5-payload-dev/sdk>. Headers, stubs, start-up code.
 - **PS5_Vulkan** and **PS5_Mesa**: <https://github.com/mihawk-99/PS5_Vulkan>, <https://github.com/mihawk-99/PS5_Mesa>. The driver, its platform layer, the link recipe and converter.
 - **Longshot**: <https://git.magicbean.dev/MagicBeanDev/Longshot>. A GPL-3.0 static recompilation of an NS2 title for the PC: lifter, host layer, replay renderer.
+- **client-ps5** <https://github.com/punktfunk/client-ps5>, **ProsperoLight** <https://github.com/BlackBearRevived/ProsperoLight>: display calls, HDR10, variable refresh.
+- **qssr-bridge** <https://github.com/mtp-24/qssr-bridge>, **VI.QSSR** <https://github.com/Clippy95/VI.QSSR>: Sony's QSSR on a base console (GPL-3.0).
 - **dav1d** <https://github.com/videolan/dav1d>, FFmpeg, libopus, zstd, **Dear ImGui** <https://github.com/ocornut/imgui>.
 
 ## Tools

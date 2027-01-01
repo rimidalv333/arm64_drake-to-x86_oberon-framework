@@ -58,6 +58,8 @@ struct   agc_submit { void *words; uint32_t word_count; uint8_t flag, padding[3]
 int32_t  sceAgcDriverSubmitDcb(struct agc_submit *description);     /* the Vulkan driver does this for you */
 int32_t  sceAgcSuspendPoint(void);                                  /* may block 1.3 ms; without it work can wait a refresh */
 ```
+The Vulkan driver starts Sony's graphics library as version 8. A second library that asks for a newer one has to be told that this is done: [chapter 11.6](../docs/11-picture.md).
+
 A title that submits nothing for a few seconds is fine. A GPU that does not finish within some seconds takes the title down, sometimes the console: own watchdog at 3 s.
 
 ## 4. Video output
@@ -144,3 +146,13 @@ Pads belong to users: enumerate the logged-in ones (`sceUserServiceGetLoginUserI
 - Leaving: `sceSystemServiceLoadExec("exit", NULL)`, then sleep for ever. `exit()` or returning from the entry point is reported as a crash.
 - `sceKernelDebugOutText(0, text)`: the kernel log. Several hundred lines a second cost percents of a core.
 - Files: the title's folder is `/app0`. Writes in it work for homebrew titles, slowly: ~60 ms a call whatever its size.
+
+## 7. Libraries
+
+```c
+int32_t  sceKernelLoadStartModule(const char *path, size_t args, const void *argp, uint32_t flags, const void *option, int *result);    /* > 0: its handle */
+int32_t  sceKernelDlsym(int32_t module, const char *name, void **at);                                   /* C++ functions by their mangled names */
+int32_t  sceKernelGetModuleInfo(int32_t module, void *info);                                            /* 352 bytes, the first 8 hold that size; up to 4 segments: address, size, rights */
+```
+- A library marked for a newer SDK than the title's is refused.
+- Before you call it: is it where the answer says? Compare 64 bytes of its constants with the file.

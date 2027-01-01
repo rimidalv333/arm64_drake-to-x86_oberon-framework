@@ -11,6 +11,7 @@ A title sees 12,016 MB of direct memory here. The guest had ~9 GB for itself on 
 | host heap: programs, pipelines, tables, C++ | 1 to 1.7 |
 | executable | 0.4 |
 | free | 1 to 2; 0.6 for moments while an area loads |
+| the same at 4K output | driver 3.4 to 4, free 0.7 to 1.5. Under the 384 MB line for moments in two runs of four |
 
 ## 10.2 The unit table
 

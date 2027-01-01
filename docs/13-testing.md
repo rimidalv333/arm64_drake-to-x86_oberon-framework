@@ -16,6 +16,7 @@ One round on the console costs 15 to 40 minutes. Everything that can be checked 
 | thread tests | writers and readers without pause; ThreadSanitizer; `sched_yield` at interesting places; a run on Arm or a model checker for real memory orders | races |
 | shaders | software Vulkan (lavapipe), result against a C version (`examples/vk_compute/`) | packing, offsets, missing barriers |
 | SPIR-V passes | `spirv-val` over everything written; old and new on the same input, bits compared | invalid or changed programs |
+| a library of the console | its segments mapped on the PC, its imports answered by stand-ins, and a small "GPU" that runs the words it writes: signals, waits, clocks, several frames behind | wrong layouts, waits that nothing ends, lost frames. Three faults went before the console saw the first frame of chapter 11.6, and that ran at once |
 | the whole title | the PC build of the same sources, under a debugger, with validation layers | most of the host, half of the renderer |
 
 **Plant mistakes.** Break the code in several ways and see whether the test notices: of 18 planted faults 16 were found, 2 were harmless. A test that never failed proves nothing. ThreadSanitizer on the ring of `examples/recorder_ring/` found a real one that two million ordinary rounds had passed.
@@ -50,6 +51,7 @@ The `flip:` line comes from the console's record of its flips: how long each pic
 
 ## 13.4 Reading a log, in this order
 
+0. How many runs are in the file? Cut it at the title's start line, and let each run speak for itself. A run with the quiet log has no frame rates, but its memory guard's lines count.
 1. First line: the build you think? Which settings differ?
 2. `refused`, `failed`, `emergency`, `watchdog`, `outside`, `no function`.
 3. fps by draw bucket (`run_summary.py`): which bucket is under the target?

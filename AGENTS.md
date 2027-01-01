@@ -23,7 +23,7 @@ Read what the task needs (42,000 words in all). `reference/` is for looking thin
 | GPU time, barriers, passes | reference/radv-gfx1013.md, docs/09 9.7 | `profile-gpu` |
 | Memory, blurry textures, closes | docs/10 | `keep-memory-safe` |
 | Console calls, threads, display, pad | reference/console-calls.md, docs/08 | |
-| Upscaler, HDR, frame generation, movies | docs/11 | |
+| Upscalers (Sony's QSSR too), HDR, frame generation, movies | docs/11 | |
 | Build, link, compiler profile | docs/12 | `carry-profile` |
 | A log from the console, sampling, GPU timing | docs/13 | `read-run-log` |
 | Any change to the code | docs/17 | `make-safe-change` |
